@@ -1,0 +1,44 @@
+# seekerd configuration — Delux Seeker M618XSU (wired).
+# Copy to ~/.config/seekerd.conf, then adjust.
+#
+# Available buttons: middle (wheel click), button4 (rear thumb button),
+# button5 (front thumb button), buttonN (3..32) for any unusual button.
+# Left/right clicks can NOT be remapped, on purpose.
+#
+# Actions:
+#   key <modifiers+key>          e.g. key cmd+shift+f, key ctrl+left
+#     modifiers: cmd, shift, alt (or option), ctrl, fn
+#     named keys: left right up down space return tab escape backspace
+#       forward_delete home end page_up page_down f1..f20
+#     or a single character (resolved in the active keyboard layout)
+#   media <key>                  play_pause, next, previous,
+#                                volume_up, volume_down, mute
+#   system <action>              mission_control, app_expose, show_desktop,
+#                                desktop_left, desktop_right, spotlight
+#     (replays the shortcut configured in System Settings → Keyboard →
+#      Keyboard Shortcuts; if it is disabled there, seekerd says so in its log)
+#
+# The Seeker Panel app edits this file line by line: comments and other
+# settings are preserved.
+#
+# Any malformed line stops seekerd at startup with its line number: nothing
+# is ever silently ignored.
+
+# USB identity of the mouse (wired mode). Run `seekerd --list-devices` to
+# find these values if the mouse is used over 2.4G/Bluetooth (another identity).
+vendor_id = 0x320F
+product_id = 0x2218
+
+# no = remap even when the mouse is unplugged (useful for testing).
+require_device = yes
+
+# Examples — adjust to taste:
+button4 = key cmd+left
+button5 = key cmd+right
+middle = media play_pause
+
+# Thumb wheel (horizontal scrolling). An unmapped direction stays regular
+# horizontal scrolling.
+#wheel_left = key ctrl+left
+#wheel_right = key ctrl+right
+#wheel_threshold = 3

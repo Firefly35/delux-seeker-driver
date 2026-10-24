@@ -1,0 +1,32 @@
+name: macOS
+
+on:
+  push:
+    paths: ["osx64/**", ".github/workflows/macos.yml"]
+  pull_request:
+    paths: ["osx64/**", ".github/workflows/macos.yml"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -S osx64 -B osx64/build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build osx64/build --parallel
+
+      - name: Test
+        run: ctest --test-dir osx64/build --output-on-failure
+
+      - name: Package
+        run: cmake --build osx64/build --target pkg
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SeekerDriver-pkg
+          path: osx64/build/SeekerDriver-*.pkg
+          if-no-files-found: error

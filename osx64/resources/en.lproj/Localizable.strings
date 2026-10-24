@@ -1,0 +1,141 @@
+/* seekerd and Seeker Panel — English, the reference language.
+   Placeholders are positional: %1$@, %2$@… (translations may reorder them,
+   but must keep the same set). %% is a literal percent sign. */
+
+/* Config parser */
+"error.at_line" = "line %1$@: %2$@";
+"error.in_file" = "%1$@, %2$@";
+"error.config_not_found" = "config not found: %1$@";
+"error.unknown_modifier" = "unknown modifier “%1$@”";
+"error.unknown_media_key" = "unknown media key “%1$@”";
+"error.unknown_system_action" = "unknown system action “%1$@”";
+"error.media_without_key" = "“media” without a key name";
+"error.system_without_action" = "“system” without an action name";
+"error.key_without_combo" = "“key” without a combination";
+"error.trailing_text" = "extra text after “%1$@”";
+"error.malformed_combo" = "malformed combination “%1$@”";
+"error.empty_combo" = "empty combination";
+"error.unresolvable_key" = "unresolvable key “%1$@”";
+"error.unknown_action_type" = "unknown action type “%1$@” (expected: key, media, system)";
+"error.left_right_forbidden" = "remapping the left/right clicks is forbidden (risk of losing all control of the mouse)";
+"error.unknown_button" = "unknown button “%1$@”";
+"error.button_out_of_range" = "button number out of range (3..32)";
+"error.invalid_number" = "invalid numeric value “%1$@”";
+"error.invalid_bool" = "invalid boolean “%1$@” (expected: yes, no)";
+"error.missing_equals" = "directive without “=”: “%1$@”";
+"error.empty_directive_name" = "empty directive name";
+"error.empty_value" = "empty value for “%1$@”";
+"error.threshold_out_of_range" = "threshold out of range (1..100)";
+"error.defined_twice" = "“%1$@” defined twice";
+
+/* Config file, as handled by the panel */
+"store.read_failed" = "cannot read %1$@";
+"store.write_failed" = "cannot write %1$@";
+"store.write_incomplete" = "incomplete write: %1$@";
+"store.replace_failed" = "cannot replace %1$@ (%2$@)";
+"store.invalid" = "%1$@";
+"store.rejected" = "config rejected, nothing was written — %1$@";
+
+/* seekerd log */
+"daemon.config_error" = "seekerd: configuration error — %1$@";
+"daemon.no_accessibility" = "seekerd: Accessibility permission missing.\nmacOS has just added the requester under System Settings → Privacy & Security → Accessibility:\nturn its switch on (the terminal app if seekerd is launched from a terminal); seekerd starts as soon as it is granted.";
+"daemon.accessibility_granted" = "seekerd: Accessibility permission granted";
+"daemon.no_config" = "seekerd: no configuration yet (%1$@), running without any mapping until Seeker Panel creates one";
+"daemon.tap_refused" = "seekerd: Accessibility permission granted but event tap refused.\nIf the binary has been rebuilt since, macOS no longer recognizes it: remove it from the Accessibility list, then run it again.";
+"daemon.reload_refused" = "seekerd: reload refused, previous mapping kept — %1$@";
+"daemon.vid_pid_changed" = "seekerd: VID/PID changed, applied at the next start only";
+"daemon.reloaded" = "seekerd: configuration reloaded";
+"daemon.active" = "seekerd: active (mouse %1$@, mapped buttons: %2$@, thumb wheel: %3$@)";
+"daemon.wheel.none" = "none";
+"daemon.wheel.left" = "left";
+"daemon.wheel.right" = "right";
+"daemon.wheel.both" = "left and right";
+"daemon.no_presence" = "seekerd: presence detection disabled (require_device = no)";
+"daemon.usage" = "Usage: %1$@ [--config <file>] [--verbose]\n       %1$@ --list-devices\nDefault config: ~/.config/seekerd.conf";
+"daemon.tap_rearmed" = "seekerd: tap disabled by the system, re-enabled";
+"daemon.button_event" = "seekerd: button %1$@ (human %2$@) %3$@";
+"daemon.button_event_remapped" = "seekerd: button %1$@ (human %2$@) %3$@ → remapped";
+"daemon.thumb_wheel_event" = "seekerd: thumb wheel delta=%1$@ acc=%2$@";
+"daemon.hotkey_api_missing" = "seekerd: system shortcut API unavailable on this macOS, action %1$@ ignored";
+"daemon.hotkey_disabled" = "seekerd: system shortcut %1$@ disabled in System Settings → Keyboard → Keyboard Shortcuts";
+"daemon.hotkey_unreadable" = "seekerd: system shortcut %1$@ unreadable";
+
+/* seekerd --list-devices */
+"devices.none" = "No visible HID device.";
+"devices.product" = "Product";
+"devices.unnamed" = "(unnamed)";
+
+/* Panel actions */
+"preset.group.system" = "System";
+"preset.group.navigation" = "Navigation";
+"preset.group.editing" = "Editing";
+"preset.group.media" = "Media";
+"preset.mission_control" = "Mission Control";
+"preset.app_expose" = "App windows (Exposé)";
+"preset.show_desktop" = "Show Desktop";
+"preset.desktop_left" = "Previous desktop";
+"preset.desktop_right" = "Next desktop";
+"preset.spotlight" = "Spotlight";
+"preset.back" = "Back (⌘←)";
+"preset.forward" = "Forward (⌘→)";
+"preset.previous_tab" = "Previous tab";
+"preset.next_tab" = "Next tab";
+"preset.close_window" = "Close window (⌘W)";
+"preset.copy" = "Copy";
+"preset.paste" = "Paste";
+"preset.cut" = "Cut";
+"preset.undo" = "Undo";
+"preset.redo" = "Redo";
+"preset.play_pause" = "Play / Pause";
+"preset.next_track" = "Next track";
+"preset.previous_track" = "Previous track";
+"preset.volume_up" = "Volume +";
+"preset.volume_down" = "Volume −";
+"preset.mute" = "Mute";
+
+/* Mouse controls and visuals */
+"control.left" = "Left click";
+"control.right" = "Right click";
+"control.middle" = "Wheel click";
+"control.button4" = "Rear button";
+"control.button5" = "Front button";
+"control.dpi" = "DPI button";
+"control.wheel_left" = "Thumb wheel — scroll ←";
+"control.wheel_right" = "Thumb wheel — scroll →";
+"control.wheel_left_short" = "Thumb wheel ←";
+"control.wheel_right_short" = "Thumb wheel →";
+"subtitle.read_only" = "Not editable";
+"subtitle.mouse_managed" = "Handled by the mouse";
+"artwork.views" = "3/4 views from photos (v3)";
+"artwork.photo" = "Top view (v2)";
+"artwork.stylized" = "Stylized visual (v1)";
+"view.thumb" = "Thumb side";
+"view.finger" = "Finger side";
+
+/* Panel */
+"panel.window_title" = "Seeker Panel — Delux M618XSU";
+"panel.default.middle" = "Default (middle click)";
+"panel.default.button4" = "Default (button 4)";
+"panel.default.button5" = "Default (button 5)";
+"panel.default.wheel" = "Default (horizontal scrolling)";
+"panel.hint.wheel" = "A direction assigned to an action no longer sends horizontal scrolling; the other direction is unchanged.";
+"panel.hint.button" = "“Default” gives the button back its original function.";
+"panel.custom" = "Custom";
+"panel.apply" = "Apply";
+"panel.syntax" = "Syntax: key <modifiers+key> (cmd, shift, alt, ctrl, fn; left, space, f5, or a character), media <key>, system <action>.";
+"panel.config_invalid" = "Invalid config — %1$@. Fix the file: the panel will not write anything until then.";
+"panel.action.default" = "Default";
+"panel.action.custom" = "Custom: %1$@";
+"panel.current_action" = "Current action: %1$@";
+"panel.enter_action" = "Enter an action, e.g. “key cmd+shift+k”.";
+"panel.status.running" = "● seekerd running (PID %1$@) — changes apply immediately";
+"panel.status.stopped" = "○ seekerd not running — changes will apply when it starts";
+
+/* Menus */
+"menu.quit" = "Quit Seeker Panel";
+"menu.edit" = "Edit";
+"menu.cut" = "Cut";
+"menu.copy" = "Copy";
+"menu.paste" = "Paste";
+"menu.select_all" = "Select All";
+"menu.view" = "View";

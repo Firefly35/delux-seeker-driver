@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.loic.seekerd</string>
+  <key>ProgramArguments</key>
+  <array>
+    <!-- Adjust the path after `cmake --install`, or point to build/ -->
+    <string>/usr/local/bin/seekerd</string>
+  </array>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <dict>
+    <!-- Restarts on error exit (crash or invalid config), with launchd
+         throttling (~10 s). The reason is in /tmp/seekerd.log. -->
+    <key>SuccessfulExit</key>
+    <false/>
+  </dict>
+  <key>StandardErrorPath</key>
+  <string>/tmp/seekerd.log</string>
+</dict>
+</plist>

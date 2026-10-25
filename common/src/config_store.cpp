@@ -56,8 +56,11 @@ std::optional<int64_t> button_for(const std::string& key) {
 
 }  // namespace
 
-ConfigStore::ConfigStore(std::string path, std::function<void()> on_saved)
-    : path_(std::move(path)), on_saved_(std::move(on_saved)) {}
+ConfigStore::ConfigStore(std::string path, KeyResolver resolve_key,
+                         std::function<void()> on_saved)
+    : path_(std::move(path)),
+      resolve_key_(std::move(resolve_key)),
+      on_saved_(std::move(on_saved)) {}
 
 std::optional<StoreError> ConfigStore::load() {
   config_ = Config{};
@@ -65,7 +68,7 @@ std::optional<StoreError> ConfigStore::load() {
   if (auto error = read_file(path_, text)) return error;
   try {
     std::istringstream input(text);
-    config_ = parse_config(input);
+    config_ = parse_config(input, resolve_key_);
   } catch (const ConfigError& error) {
     return StoreError{{"store.invalid", {}}, error};
   }
@@ -93,7 +96,7 @@ std::optional<StoreError> ConfigStore::apply(const ConfigChange& change) {
   Config parsed;
   try {
     std::istringstream input(updated);
-    parsed = parse_config(input);
+    parsed = parse_config(input, resolve_key_);
   } catch (const ConfigError& error) {
     return StoreError{{"store.rejected", {}}, error};
   }

@@ -17,4 +17,10 @@ std::optional<CGKeyCode> char_key(char c);
 // named_key first, then char_key if the name is a single character.
 std::optional<CGKeyCode> resolve(const std::string& name);
 
+// resolve() as the KeyResolver of the config parser (config.hpp).
+inline std::optional<uint32_t> resolve_code(const std::string& name) {
+  if (const auto code = resolve(name)) return *code;
+  return std::nullopt;
+}
+
 }  // namespace keymap

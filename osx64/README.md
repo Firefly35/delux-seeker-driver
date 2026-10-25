@@ -82,19 +82,22 @@ and French. The language follows the system preferences (System Settings →
 General → Language & Region), with English as the fallback; the
 `SEEKERD_LANG` environment variable forces one (`SEEKERD_LANG=en`).
 
-Translations live in the standard Apple catalogs
-`resources/<language>.lproj/Localizable.strings`. The core never builds
-sentences: it reports message keys with their arguments (`src/message.hpp`),
-and `src/i18n.mm` renders them for both seekerd and the panel. Placeholders
+Translations live in the standard Apple catalog format: the messages
+shared with Linux in `../common/resources/<language>.lproj/Common.strings`,
+the macOS ones in `resources/<language>.lproj/Localizable.strings`, merged
+at build time. The core never builds sentences: it reports message keys with
+their arguments (`../common/src/message.hpp`), and the portable
+`../common/src/i18n.cpp` renders them; `src/i18n_macos.mm` only supplies
+the system's preferred languages and the catalogs' location. Placeholders
 are positional (`%1$@`, `%2$@`…), so a translation may reorder them.
 
-To add a language, copy `resources/en.lproj` to `resources/<code>.lproj`,
-translate the values, and add the file to `LOCALE_FILES` in
-`CMakeLists.txt`. `test_i18n` checks that every catalog has the same keys
-and the same placeholders as the English one, and that every key used in
-the code exists — and is used. No ICU is needed: plain messages avoid plural
-forms; should a language need CLDR plural rules some day, Foundation's
-`.stringsdict` provides them.
+To add a language, add a `<code>.lproj` copy of each `en.lproj`, translate
+the values, and list the files in `LOCALE_FILES` (`CMakeLists.txt`) and in
+`../common/CMakeLists.txt`. The `catalogs` test checks that every catalog
+has the same keys and the same placeholders as the English one, and that
+every key used in the code exists — and is used. Plain messages avoid plural
+forms; a language needing CLDR plural rules would need plural support in
+the portable reader (it does not read `.stringsdict`).
 
 ## Build and test
 

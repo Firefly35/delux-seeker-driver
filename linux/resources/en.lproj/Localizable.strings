@@ -1,0 +1,31 @@
+/* seekerd for Linux — English, the reference language.
+   Placeholders are positional: %1$@, %2$@… (translations may reorder them,
+   but must keep the same set). %% is a literal percent sign. */
+
+/* seekerd log */
+"daemon.active" = "seekerd: active (mouse %1$@, mapped buttons: %2$@, thumb wheel: %3$@, keyboard layout: %4$@)";
+"daemon.wheel.none" = "none";
+"daemon.wheel.left" = "left";
+"daemon.wheel.right" = "right";
+"daemon.wheel.both" = "left and right";
+"daemon.no_config" = "seekerd: no configuration yet (%1$@), running without any mapping";
+"daemon.config_error" = "seekerd: configuration error — %1$@";
+"daemon.reload_refused" = "seekerd: reload refused, previous mapping kept — %1$@";
+"daemon.reloaded" = "seekerd: configuration reloaded";
+"daemon.system_unsupported" = "seekerd: “%1$@” is a macOS shortcut, not available on Linux: ignored";
+"daemon.layout_unsupported" = "seekerd: keyboard layout “%1$@” not supported yet (us, fr), characters use the us layout";
+"daemon.no_uinput" = "seekerd: cannot create the virtual devices (%1$@).\nLoad the uinput module and install the udev rule (see linux/README.md).";
+"daemon.waiting" = "seekerd: mouse %1$@ not found, waiting for it to be plugged in";
+"daemon.grabbed" = "seekerd: remapping %1$@ (%2$@)";
+"daemon.grab_failed" = "seekerd: cannot open %1$@ (%2$@): install the udev rule (see linux/README.md)";
+"daemon.released" = "seekerd: %1$@ unplugged";
+"daemon.stopping" = "seekerd: stopping, mouse released";
+"daemon.key_event" = "seekerd: %1$@ key %2$@ %3$@";
+"daemon.thumb_wheel_event" = "seekerd: thumb wheel %1$@";
+"daemon.usage" = "Usage: %1$@ [--config <file>] [--verbose]\n       %1$@ --list-devices\nDefault config: ~/.config/seekerd.conf";
+
+/* seekerd --list-devices */
+"devices.none" = "No mouse found.";
+"devices.product" = "Product";
+"devices.unnamed" = "(unnamed)";
+"devices.unreadable" = "seekerd: %1$@ input devices could not be opened (permissions)";

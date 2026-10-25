@@ -17,22 +17,29 @@ find_library(COREGRAPHICS CoreGraphics REQUIRED)
 find_library(COREFOUNDATION CoreFoundation REQUIRED)
 find_library(FOUNDATION Foundation REQUIRED)
 
-# Testable core: config parsing and key resolution.
-add_library(seekerd_core STATIC src/config.cpp src/keymap.cpp
-            src/config_edit.cpp src/presets.cpp src/config_store.cpp)
-target_link_libraries(seekerd_core PUBLIC ${CARBON} ${COREGRAPHICS}
-                      ${COREFOUNDATION})
+enable_testing()
+add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../common ${CMAKE_BINARY_DIR}/common)
 
-# Localization (Foundation), shared by seekerd and the panel: the core only
-# produces message keys, this layer renders them.
-add_library(seekerd_i18n STATIC src/i18n.mm src/localized.cpp)
+# macOS core: key resolution in the active keyboard layout, panel presets.
+add_library(seekerd_core STATIC src/keymap.cpp src/presets.cpp)
+target_include_directories(seekerd_core PUBLIC src)
+target_link_libraries(seekerd_core PUBLIC seekerd_common ${CARBON}
+                      ${COREGRAPHICS} ${COREFOUNDATION})
+
+# macOS side of localization: preferred languages and catalog location.
+add_library(seekerd_i18n STATIC src/i18n_macos.mm)
 target_compile_options(seekerd_i18n PRIVATE -fobjc-arc)
-target_link_libraries(seekerd_i18n PUBLIC ${FOUNDATION})
+target_include_directories(seekerd_i18n PUBLIC src)
+target_link_libraries(seekerd_i18n PUBLIC seekerd_common ${FOUNDATION})
 
-# Catalogs: <language>.lproj/Localizable.strings.
-set(LOCALE_FILES resources/en.lproj/Localizable.strings
-                 resources/fr.lproj/Localizable.strings)
+# Catalogs: the shared Common.strings and macOS's Localizable.strings, merged
+# into the same <language>.lproj folders.
+set(LOCALE_FILES ${SEEKERD_COMMON_LOCALE_FILES}
+                 ${CMAKE_SOURCE_DIR}/resources/en.lproj/Localizable.strings
+                 ${CMAKE_SOURCE_DIR}/resources/fr.lproj/Localizable.strings)
 add_custom_target(seekerd_locales ALL
+  COMMAND ${CMAKE_COMMAND} -E copy_directory ${SEEKERD_COMMON_DIR}/resources
+          ${CMAKE_BINARY_DIR}/locales
   COMMAND ${CMAKE_COMMAND} -E copy_directory ${CMAKE_SOURCE_DIR}/resources
           ${CMAKE_BINARY_DIR}/locales
   DEPENDS ${LOCALE_FILES})
@@ -43,7 +50,8 @@ target_link_libraries(seekerd PRIVATE seekerd_core seekerd_i18n ${APPKIT}
                       ${IOKIT} ${APPLICATIONSERVICES})
 add_dependencies(seekerd seekerd_locales)
 install(TARGETS seekerd DESTINATION bin)
-install(DIRECTORY resources/ DESTINATION share/seekerd/locales)
+install(DIRECTORY ${SEEKERD_COMMON_DIR}/resources/ resources/
+        DESTINATION share/seekerd/locales)
 
 # Settings panel (AppKit app): writes the config, notifies seekerd.
 add_executable(seeker_panel MACOSX_BUNDLE panel/main.mm panel/MouseView.mm
@@ -71,30 +79,28 @@ add_custom_target(pkg
   DEPENDS seekerd seeker_panel seekerd_locales
   VERBATIM)
 
-enable_testing()
-add_executable(test_config tests/test_config.cpp)
-target_link_libraries(test_config PRIVATE seekerd_core)
-add_test(NAME config COMMAND test_config)
-
 add_executable(test_keymap tests/test_keymap.cpp)
 target_link_libraries(test_keymap PRIVATE seekerd_core)
 add_test(NAME keymap COMMAND test_keymap)
 
-add_executable(test_config_edit tests/test_config_edit.cpp)
-target_link_libraries(test_config_edit PRIVATE seekerd_core)
-add_test(NAME config_edit COMMAND test_config_edit)
+add_executable(test_macos_codes tests/test_macos_codes.cpp)
+target_link_libraries(test_macos_codes PRIVATE seekerd_core)
+add_test(NAME macos_codes COMMAND test_macos_codes)
 
 add_executable(test_presets tests/test_presets.cpp)
 target_link_libraries(test_presets PRIVATE seekerd_core)
 add_test(NAME presets COMMAND test_presets)
 
-add_executable(test_config_store tests/test_config_store.cpp)
-target_link_libraries(test_config_store PRIVATE seekerd_core)
-add_test(NAME config_store COMMAND test_config_store)
-
 add_executable(test_i18n tests/test_i18n.mm)
 target_compile_options(test_i18n PRIVATE -fobjc-arc)
 target_compile_definitions(test_i18n PRIVATE
-  SOURCE_DIR="${CMAKE_SOURCE_DIR}")
-target_link_libraries(test_i18n PRIVATE seekerd_core seekerd_i18n)
+  SOURCE_DIR="${CMAKE_SOURCE_DIR}" COMMON_DIR="${SEEKERD_COMMON_DIR}")
+target_link_libraries(test_i18n PRIVATE seekerd_i18n)
+add_dependencies(test_i18n seekerd_locales)
 add_test(NAME i18n COMMAND test_i18n)
+
+add_test(NAME catalogs COMMAND test_catalogs
+  --catalogs ${SEEKERD_COMMON_DIR}/resources ${CMAKE_SOURCE_DIR}/resources
+  --sources ${SEEKERD_COMMON_DIR}/src ${CMAKE_SOURCE_DIR}/src
+            ${CMAKE_SOURCE_DIR}/panel
+  --min-keys 100)

@@ -8,6 +8,7 @@
 #include <string>
 
 #include "localized.hpp"
+#include "macos_codes.hpp"
 
 namespace {
 
@@ -44,7 +45,7 @@ void post_key(CGKeyCode keycode, CGEventFlags flags) {
 // Media keys go through an NX_SYSDEFINED event (subtype 8), not through a
 // regular keyboard keycode.
 void post_media(MediaKey key, bool down) {
-  const int key_code = static_cast<int>(key);
+  const int key_code = nx_key_type(key);
   const NSInteger data1 = (key_code << 16) | ((down ? 0xA : 0xB) << 8);
   NSEvent* event =
       [NSEvent otherEventWithType:NSEventTypeSystemDefined
@@ -69,7 +70,7 @@ void post_system(SystemAction action) {
       dlsym(RTLD_DEFAULT, "CGSGetSymbolicHotKeyValue"));
   static const auto is_enabled = reinterpret_cast<HotKeyEnabledFn>(
       dlsym(RTLD_DEFAULT, "CGSIsSymbolicHotKeyEnabled"));
-  const int id = static_cast<int>(action);
+  const int id = hotkey_id(action);
   if (!get_value || !is_enabled) {
     log_line("daemon.hotkey_api_missing", {std::to_string(id)});
     return;
@@ -93,7 +94,8 @@ void perform_action(const Action& action) {
   @autoreleasepool {
     switch (action.type) {
       case Action::Type::kKey:
-        post_key(action.keycode, action.flags);
+        post_key(static_cast<CGKeyCode>(action.keycode),
+                 event_flags(action.modifiers));
         break;
       case Action::Type::kMedia:
         post_media(action.media_key, true);

@@ -10,6 +10,7 @@
 
 #include "../src/config.hpp"
 #include "../src/config_edit.hpp"
+#include "fake_resolver.hpp"
 
 namespace {
 
@@ -36,7 +37,7 @@ int failures = 0;
 bool parses(const std::string& text) {
   try {
     std::istringstream input(text);
-    parse_config(input);
+    parse_config(input, fake_resolve);
     return true;
   } catch (const std::exception&) {
     return false;
@@ -119,7 +120,7 @@ void test_multiple_changes_produce_valid_config() {
                   {"wheel_left", "media volume_down"}});
   CHECK(parses(updated));
   std::istringstream input(updated);
-  const Config config = parse_config(input);
+  const Config config = parse_config(input, fake_resolve);
   CHECK(config.buttons.size() == 2);
   CHECK(config.buttons.count(2) == 0);  // middle removed
   CHECK(config.buttons.at(3).system_action == SystemAction::kDesktopLeft);

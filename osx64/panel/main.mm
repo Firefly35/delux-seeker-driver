@@ -3,6 +3,8 @@
 #import "Localization.h"
 #import "PanelController.h"
 
+#include "i18n_macos.hpp"
+
 @interface AppDelegate : NSObject <NSApplicationDelegate>
 @property(nonatomic, strong) PanelController* controller;
 @end
@@ -82,6 +84,7 @@ int snapshot(PanelController* controller, NSString* path,
 
 int main(int argc, const char* argv[]) {
   @autoreleasepool {
+    init_i18n_macos();
     NSArray<NSString*>* args = NSProcessInfo.processInfo.arguments;
     NSString* config = argument_after(args, @"--config")
                            ?: [NSHomeDirectory()

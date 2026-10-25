@@ -1,0 +1,11 @@
+[Unit]
+Description=seekerd — button remapping for the Delux Seeker mouse
+Documentation=https://github.com/Firefly35/delux-seeker-driver
+
+[Service]
+ExecStart=/usr/local/bin/seekerd
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

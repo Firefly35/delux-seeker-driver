@@ -5,7 +5,7 @@
 #include <string>
 #include <vector>
 
-#include "../src/i18n.hpp"
+#include "i18n.hpp"
 
 // Catalog lookup for the AppKit side (see src/i18n.hpp).
 inline NSString* L(NSString* key, NSArray<NSString*>* args = @[]) {

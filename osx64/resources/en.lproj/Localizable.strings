@@ -2,40 +2,6 @@
    Placeholders are positional: %1$@, %2$@… (translations may reorder them,
    but must keep the same set). %% is a literal percent sign. */
 
-/* Config parser */
-"error.at_line" = "line %1$@: %2$@";
-"error.in_file" = "%1$@, %2$@";
-"error.config_not_found" = "config not found: %1$@";
-"error.unknown_modifier" = "unknown modifier “%1$@”";
-"error.unknown_media_key" = "unknown media key “%1$@”";
-"error.unknown_system_action" = "unknown system action “%1$@”";
-"error.media_without_key" = "“media” without a key name";
-"error.system_without_action" = "“system” without an action name";
-"error.key_without_combo" = "“key” without a combination";
-"error.trailing_text" = "extra text after “%1$@”";
-"error.malformed_combo" = "malformed combination “%1$@”";
-"error.empty_combo" = "empty combination";
-"error.unresolvable_key" = "unresolvable key “%1$@”";
-"error.unknown_action_type" = "unknown action type “%1$@” (expected: key, media, system)";
-"error.left_right_forbidden" = "remapping the left/right clicks is forbidden (risk of losing all control of the mouse)";
-"error.unknown_button" = "unknown button “%1$@”";
-"error.button_out_of_range" = "button number out of range (3..32)";
-"error.invalid_number" = "invalid numeric value “%1$@”";
-"error.invalid_bool" = "invalid boolean “%1$@” (expected: yes, no)";
-"error.missing_equals" = "directive without “=”: “%1$@”";
-"error.empty_directive_name" = "empty directive name";
-"error.empty_value" = "empty value for “%1$@”";
-"error.threshold_out_of_range" = "threshold out of range (1..100)";
-"error.defined_twice" = "“%1$@” defined twice";
-
-/* Config file, as handled by the panel */
-"store.read_failed" = "cannot read %1$@";
-"store.write_failed" = "cannot write %1$@";
-"store.write_incomplete" = "incomplete write: %1$@";
-"store.replace_failed" = "cannot replace %1$@ (%2$@)";
-"store.invalid" = "%1$@";
-"store.rejected" = "config rejected, nothing was written — %1$@";
-
 /* seekerd log */
 "daemon.config_error" = "seekerd: configuration error — %1$@";
 "daemon.no_accessibility" = "seekerd: Accessibility permission missing.\nmacOS has just added the requester under System Settings → Privacy & Security → Accessibility:\nturn its switch on (the terminal app if seekerd is launched from a terminal); seekerd starts as soon as it is granted.";

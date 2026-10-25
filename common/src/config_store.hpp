@@ -13,7 +13,8 @@
 // is never written.
 class ConfigStore {
  public:
-  ConfigStore(std::string path, std::function<void()> on_saved);
+  ConfigStore(std::string path, KeyResolver resolve_key,
+              std::function<void()> on_saved);
 
   // Re-reads the file; a missing file means an empty config. Returns the
   // error, if any (current values are then empty).
@@ -30,6 +31,7 @@ class ConfigStore {
 
  private:
   std::string path_;
+  KeyResolver resolve_key_;
   std::function<void()> on_saved_;
   Config config_;
 };

@@ -9,6 +9,7 @@
 #include <string>
 
 #include "../src/config_store.hpp"
+#include "fake_resolver.hpp"
 
 namespace {
 
@@ -49,7 +50,7 @@ void cleanup() {
 int main() {
   cleanup();
   int notifications = 0;
-  ConfigStore store(kPath, [&] { ++notifications; });
+  ConfigStore store(kPath, fake_resolve, [&] { ++notifications; });
 
   // Missing file and directory: empty config, then created on first apply.
   CHECK(!store.load().has_value());

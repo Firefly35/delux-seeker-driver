@@ -86,12 +86,14 @@ CGEventRef EventTap::handle_scroll(CGEventRef event) {
     log_line("daemon.thumb_wheel_event",
              {std::to_string(delta), std::to_string(wheel_accumulator_)});
 
+  // Any change of direction starts over from zero, even through an
+  // unmapped direction.
+  if ((delta > 0) != (wheel_accumulator_ > 0)) wheel_accumulator_ = 0;
+
   // delta > 0 = leftward gesture (to be checked once with --verbose).
   const auto& action = delta > 0 ? config_.wheel_left : config_.wheel_right;
   if (!action) return event;  // unmapped direction: passthrough
 
-  // Direction change: start over from zero.
-  if ((delta > 0) != (wheel_accumulator_ > 0)) wheel_accumulator_ = 0;
   wheel_accumulator_ += static_cast<int>(delta);
 
   if (std::abs(wheel_accumulator_) >= config_.wheel_threshold) {

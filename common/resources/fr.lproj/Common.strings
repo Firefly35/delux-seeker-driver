@@ -1,0 +1,37 @@
+/* Partagé par seekerd sur toutes les plateformes — français.
+   Les marqueurs sont positionnels : %1$@, %2$@… (une traduction peut les
+   réordonner, mais doit garder le même ensemble). %% donne un signe %. */
+
+/* Parseur de config */
+"error.at_line" = "ligne %1$@ : %2$@";
+"error.in_file" = "%1$@, %2$@";
+"error.config_not_found" = "config introuvable : %1$@";
+"error.unknown_modifier" = "modificateur inconnu « %1$@ »";
+"error.unknown_media_key" = "touche multimédia inconnue « %1$@ »";
+"error.unknown_system_action" = "action système inconnue « %1$@ »";
+"error.media_without_key" = "« media » sans nom de touche";
+"error.system_without_action" = "« system » sans nom d'action";
+"error.key_without_combo" = "« key » sans combinaison";
+"error.trailing_text" = "texte en trop après « %1$@ »";
+"error.malformed_combo" = "combinaison mal formée « %1$@ »";
+"error.empty_combo" = "combinaison vide";
+"error.unresolvable_key" = "touche irrésoluble « %1$@ »";
+"error.unknown_action_type" = "type d'action inconnu « %1$@ » (attendu : key, media, system)";
+"error.left_right_forbidden" = "le remappage des clics gauche/droit est interdit (risque de perdre tout contrôle de la souris)";
+"error.unknown_button" = "bouton inconnu « %1$@ »";
+"error.button_out_of_range" = "numéro de bouton hors limites (3..32)";
+"error.invalid_number" = "valeur numérique invalide « %1$@ »";
+"error.invalid_bool" = "booléen invalide « %1$@ » (attendu : yes, no)";
+"error.missing_equals" = "directive sans « = » : « %1$@ »";
+"error.empty_directive_name" = "nom de directive vide";
+"error.empty_value" = "valeur vide pour « %1$@ »";
+"error.threshold_out_of_range" = "seuil hors limites (1..100)";
+"error.defined_twice" = "« %1$@ » défini deux fois";
+
+/* Fichier de config */
+"store.read_failed" = "lecture impossible : %1$@";
+"store.write_failed" = "écriture impossible : %1$@";
+"store.write_incomplete" = "écriture incomplète : %1$@";
+"store.replace_failed" = "remplacement impossible : %1$@ (%2$@)";
+"store.invalid" = "%1$@";
+"store.rejected" = "config refusée, rien n'a été écrit — %1$@";

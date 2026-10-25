@@ -2,9 +2,9 @@ name: macOS
 
 on:
   push:
-    paths: ["osx64/**", ".github/workflows/macos.yml"]
+    paths: ["osx64/**", "common/**", ".github/workflows/macos.yml"]
   pull_request:
-    paths: ["osx64/**", ".github/workflows/macos.yml"]
+    paths: ["osx64/**", "common/**", ".github/workflows/macos.yml"]
   workflow_dispatch:
 
 jobs:

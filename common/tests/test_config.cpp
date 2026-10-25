@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "../src/config.hpp"
+#include "fake_resolver.hpp"
 
 namespace {
 
@@ -26,7 +27,7 @@ int failures = 0;
 
 Config parse(const std::string& text) {
   std::istringstream input(text);
-  return parse_config(input);
+  return parse_config(input, fake_resolve);
 }
 
 // true if the text is rejected with the expected message key (and, when
@@ -71,14 +72,13 @@ void test_valid_config() {
   // middle → CoreGraphics button 2, cmd+shift+space.
   CHECK(config.buttons.count(2) == 1);
   CHECK(config.buttons.at(2).type == Action::Type::kKey);
-  CHECK(config.buttons.at(2).flags ==
-        (kCGEventFlagMaskCommand | kCGEventFlagMaskShift));
-  CHECK(config.buttons.at(2).keycode == 49);  // kVK_Space
+  CHECK(config.buttons.at(2).modifiers == (kModCmd | kModShift));
+  CHECK(config.buttons.at(2).keycode == 1000);  // fake "space"
 
   // button4 (human) → CoreGraphics button 3.
   CHECK(config.buttons.count(3) == 1);
-  CHECK(config.buttons.at(3).flags == kCGEventFlagMaskCommand);
-  CHECK(config.buttons.at(3).keycode == 123);  // kVK_LeftArrow
+  CHECK(config.buttons.at(3).modifiers == kModCmd);
+  CHECK(config.buttons.at(3).keycode == 1001);  // fake "left"
 
   // button5 → CoreGraphics button 4, media action.
   CHECK(config.buttons.count(4) == 1);
@@ -138,6 +138,19 @@ void test_duplicates_rejected() {
                  "error.defined_twice", 2));
 }
 
+void test_resolver_gets_the_key_name_only() {
+  std::vector<std::string> asked;
+  const KeyResolver recording = [&asked](const std::string& name) {
+    asked.push_back(name);
+    return fake_resolve(name);
+  };
+  std::istringstream input("button4 = key cmd+shift+left\nmiddle = media mute\n");
+  const Config config = parse_config(input, recording);
+  CHECK(asked == std::vector<std::string>{"left"});  // never "cmd+shift+left"
+  CHECK(config.buttons.at(3).keycode == 1001);
+  CHECK(config.buttons.at(3).modifiers == (kModCmd | kModShift));
+}
+
 void test_system_actions() {
   const Config config = parse(
       "middle = system mission_control\n"
@@ -159,12 +172,12 @@ void write_file(const std::string& path, const std::string& text) {
 void test_reload_keeps_config_on_error() {
   const std::string path = "test_reload.conf";
   write_file(path, "button4 = key cmd+left\n");
-  Config config = load_config(path);
+  Config config = load_config(path, fake_resolve);
   CHECK(config.buttons.size() == 1);
 
   // Broken config: the current mapping must survive.
   write_file(path, "button4 = key cmd+left\nbuton5 = media next\n");
-  const auto error = reload_config(config, path);
+  const auto error = reload_config(config, path, fake_resolve);
   CHECK(error.has_value());
   CHECK(error && error->message.key == "error.unknown_button");
   CHECK(error && error->line == 2 && error->path == path);
@@ -173,7 +186,7 @@ void test_reload_keeps_config_on_error() {
 
   // Valid config: replaced.
   write_file(path, "button5 = media next\nmiddle = system spotlight\n");
-  CHECK(!reload_config(config, path).has_value());
+  CHECK(!reload_config(config, path, fake_resolve).has_value());
   CHECK(config.buttons.size() == 2);
   CHECK(config.buttons.count(3) == 0);
   CHECK(config.buttons.at(2).system_action == SystemAction::kSpotlight);
@@ -184,6 +197,7 @@ void test_reload_keeps_config_on_error() {
 }  // namespace
 
 int main() {
+  test_resolver_gets_the_key_name_only();
   test_system_actions();
   test_reload_keeps_config_on_error();
   test_valid_config();

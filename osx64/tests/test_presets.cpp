@@ -8,8 +8,9 @@
 #include <sstream>
 #include <string>
 
-#include "../src/config.hpp"
-#include "../src/presets.hpp"
+#include "config.hpp"
+#include "keymap.hpp"
+#include "presets.hpp"
 
 int main() {
   int failures = 0;
@@ -17,7 +18,7 @@ int main() {
   for (const auto& preset : action_presets()) {
     try {
       std::istringstream input("middle = " + preset.spec + "\n");
-      const Config config = parse_config(input);
+      const Config config = parse_config(input, keymap::resolve_code);
       if (config.buttons.at(2).description != preset.spec) {
         std::printf("FAIL: \"%s\" read back differently\n", preset.spec.c_str());
         ++failures;

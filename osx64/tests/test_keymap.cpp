@@ -8,7 +8,7 @@
 
 #include <cstdio>
 
-#include "../src/keymap.hpp"
+#include "keymap.hpp"
 
 namespace {
 

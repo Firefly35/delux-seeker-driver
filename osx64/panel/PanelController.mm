@@ -8,10 +8,11 @@
 
 #import "Localization.h"
 
-#include "../src/config_store.hpp"
-#include "../src/localized.hpp"
-#include "../src/presets.hpp"
-#include "../src/reload_notification.hpp"
+#include "config_store.hpp"
+#include "keymap.hpp"
+#include "localized.hpp"
+#include "presets.hpp"
+#include "reload_notification.hpp"
 
 namespace {
 
@@ -88,7 +89,8 @@ constexpr NSInteger kCustomTag = -2;
 - (instancetype)initWithConfigPath:(NSString*)path {
   if (!(self = [super init])) return nil;
   _store = std::make_unique<ConfigStore>(
-      path.UTF8String, [] { notify_post(kReloadNotification); });
+      path.UTF8String, keymap::resolve_code,
+      [] { notify_post(kReloadNotification); });
   _radios = [NSMutableArray array];
   [self buildWindow];
   _mouseView.artwork = &artwork_named(

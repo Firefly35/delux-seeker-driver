@@ -1,0 +1,26 @@
+name: Linux
+
+on:
+  push:
+    paths: ["linux/**", "common/**", ".github/workflows/linux.yml"]
+  pull_request:
+    paths: ["linux/**", "common/**", ".github/workflows/linux.yml"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -S linux -B linux/build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build linux/build --parallel
+
+      - name: Test
+        run: ctest --test-dir linux/build --output-on-failure
+
+      - name: Install (staged)
+        run: DESTDIR=$PWD/stage cmake --install linux/build && find stage -type f

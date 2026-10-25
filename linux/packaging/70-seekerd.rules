@@ -1,0 +1,5 @@
+# seekerd: lets the user logged in at the seat open the Delux Seeker M618XSU
+# (wired) and /dev/uinput, without running as root. "uaccess" must be set
+# before 73-seat-late.rules, hence the number.
+SUBSYSTEM=="input", ATTRS{idVendor}=="320f", ATTRS{idProduct}=="2218", TAG+="uaccess"
+KERNEL=="uinput", SUBSYSTEM=="misc", TAG+="uaccess", OPTIONS+="static_node=uinput"

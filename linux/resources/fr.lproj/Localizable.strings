@@ -1,0 +1,31 @@
+/* seekerd pour Linux — français.
+   Les marqueurs sont positionnels : %1$@, %2$@… (une traduction peut les
+   réordonner, mais doit garder le même ensemble). %% donne un signe %. */
+
+/* Journal de seekerd */
+"daemon.active" = "seekerd: actif (souris %1$@, boutons mappés : %2$@, molette pouce : %3$@, disposition clavier : %4$@)";
+"daemon.wheel.none" = "aucune";
+"daemon.wheel.left" = "gauche";
+"daemon.wheel.right" = "droite";
+"daemon.wheel.both" = "gauche et droite";
+"daemon.no_config" = "seekerd: pas encore de configuration (%1$@), fonctionnement sans mapping";
+"daemon.config_error" = "seekerd: erreur de configuration — %1$@";
+"daemon.reload_refused" = "seekerd: rechargement refusé, mapping précédent conservé — %1$@";
+"daemon.reloaded" = "seekerd: configuration rechargée";
+"daemon.system_unsupported" = "seekerd: « %1$@ » est un raccourci macOS, indisponible sous Linux : ignoré";
+"daemon.layout_unsupported" = "seekerd: disposition clavier « %1$@ » pas encore gérée (us, fr), les caractères utilisent la disposition us";
+"daemon.no_uinput" = "seekerd: impossible de créer les périphériques virtuels (%1$@).\nCharge le module uinput et installe la règle udev (voir linux/README.md).";
+"daemon.waiting" = "seekerd: souris %1$@ introuvable, en attente de son branchement";
+"daemon.grabbed" = "seekerd: remappage de %1$@ (%2$@)";
+"daemon.grab_failed" = "seekerd: impossible d'ouvrir %1$@ (%2$@) : installe la règle udev (voir linux/README.md)";
+"daemon.released" = "seekerd: %1$@ débranchée";
+"daemon.stopping" = "seekerd: arrêt, souris relâchée";
+"daemon.key_event" = "seekerd: %1$@ touche %2$@ %3$@";
+"daemon.thumb_wheel_event" = "seekerd: molette pouce %1$@";
+"daemon.usage" = "Usage : %1$@ [--config <fichier>] [--verbose]\n        %1$@ --list-devices\nConfig par défaut : ~/.config/seekerd.conf";
+
+/* seekerd --list-devices */
+"devices.none" = "Aucune souris trouvée.";
+"devices.product" = "Produit";
+"devices.unnamed" = "(sans nom)";
+"devices.unreadable" = "seekerd: %1$@ périphériques d'entrée n'ont pas pu être ouverts (permissions)";

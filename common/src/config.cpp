@@ -4,8 +4,6 @@
 #include <sstream>
 #include <vector>
 
-#include "keymap.hpp"
-
 namespace {
 
 std::string trim(const std::string& s) {
@@ -19,12 +17,12 @@ std::string trim(const std::string& s) {
   throw ConfigError(std::move(message), line);
 }
 
-CGEventFlags modifier_flag(int line, const std::string& name) {
-  if (name == "cmd") return kCGEventFlagMaskCommand;
-  if (name == "shift") return kCGEventFlagMaskShift;
-  if (name == "alt" || name == "option") return kCGEventFlagMaskAlternate;
-  if (name == "ctrl") return kCGEventFlagMaskControl;
-  if (name == "fn") return kCGEventFlagMaskSecondaryFn;
+uint32_t modifier_bit(int line, const std::string& name) {
+  if (name == "cmd") return kModCmd;
+  if (name == "shift") return kModShift;
+  if (name == "alt" || name == "option") return kModAlt;
+  if (name == "ctrl") return kModCtrl;
+  if (name == "fn") return kModFn;
   fail(line, {"error.unknown_modifier", {name}});
 }
 
@@ -48,7 +46,8 @@ SystemAction system_action(int line, const std::string& name) {
   fail(line, {"error.unknown_system_action", {name}});
 }
 
-Action parse_action(int line, const std::string& spec) {
+Action parse_action(int line, const std::string& spec,
+                    const KeyResolver& resolve_key) {
   std::istringstream tokens(spec);
   std::string kind;
   tokens >> kind;
@@ -93,9 +92,9 @@ Action parse_action(int line, const std::string& spec) {
 
     action.type = Action::Type::kKey;
     for (size_t i = 0; i + 1 < parts.size(); ++i)
-      action.flags |= modifier_flag(line, parts[i]);
+      action.modifiers |= modifier_bit(line, parts[i]);
     const std::string& key = parts.back();
-    auto code = keymap::resolve(key);
+    const auto code = resolve_key(key);
     if (!code) fail(line, {"error.unresolvable_key", {key}});
     action.keycode = *code;
     return action;
@@ -141,7 +140,7 @@ bool parse_bool(int line, const std::string& value) {
 
 }  // namespace
 
-Config parse_config(std::istream& input) {
+Config parse_config(std::istream& input, const KeyResolver& resolve_key) {
   Config config;
   std::string raw_line;
   int line = 0;
@@ -170,25 +169,25 @@ Config parse_config(std::istream& input) {
       config.wheel_threshold = static_cast<int>(n);
     } else if (name == "wheel_left") {
       if (config.wheel_left) fail(line, {"error.defined_twice", {name}});
-      config.wheel_left = parse_action(line, value);
+      config.wheel_left = parse_action(line, value, resolve_key);
     } else if (name == "wheel_right") {
       if (config.wheel_right) fail(line, {"error.defined_twice", {name}});
-      config.wheel_right = parse_action(line, value);
+      config.wheel_right = parse_action(line, value, resolve_key);
     } else {
       const int64_t button = button_number(line, name);
       if (config.buttons.count(button))
         fail(line, {"error.defined_twice", {name}});
-      config.buttons[button] = parse_action(line, value);
+      config.buttons[button] = parse_action(line, value, resolve_key);
     }
   }
   return config;
 }
 
-Config load_config(const std::string& path) {
+Config load_config(const std::string& path, const KeyResolver& resolve_key) {
   std::ifstream file(path);
   if (!file) throw ConfigError({"error.config_not_found", {path}});
   try {
-    return parse_config(file);
+    return parse_config(file, resolve_key);
   } catch (ConfigError& error) {
     error.path = path;
     throw;
@@ -196,9 +195,10 @@ Config load_config(const std::string& path) {
 }
 
 std::optional<ConfigError> reload_config(Config& current,
-                                         const std::string& path) {
+                                         const std::string& path,
+                                         const KeyResolver& resolve_key) {
   try {
-    current = load_config(path);
+    current = load_config(path, resolve_key);
     return std::nullopt;
   } catch (const ConfigError& error) {
     return error;

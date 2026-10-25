@@ -13,6 +13,8 @@
 #include "device_watch.hpp"
 #include "event_tap.hpp"
 #include "i18n.hpp"
+#include "i18n_macos.hpp"
+#include "keymap.hpp"
 #include "localized.hpp"
 #include "reload_notification.hpp"
 
@@ -55,6 +57,7 @@ void usage(const char* program) { log_line("daemon.usage", {program}); }
 }  // namespace
 
 int main(int argc, char** argv) {
+  init_i18n_macos();
   std::string config_path = default_config_path();
   bool verbose = false;
 
@@ -77,7 +80,7 @@ int main(int argc, char** argv) {
   // mapping until the panel writes a config and notifies it.
   Config config;
   try {
-    config = load_config(config_path);
+    config = load_config(config_path, keymap::resolve_code);
   } catch (const ConfigError& error) {
     if (error.message.key == "error.config_not_found")
       log_line("daemon.no_config", {config_path});
@@ -111,7 +114,7 @@ int main(int argc, char** argv) {
   int token = 0;
   notify_register_dispatch(kReloadNotification, &token,
                            dispatch_get_main_queue(), ^(int) {
-    if (auto error = reload_config(*current, config_path)) {
+    if (auto error = reload_config(*current, config_path, keymap::resolve_code)) {
       log_line("daemon.reload_refused", {localized(*error)});
       return;
     }

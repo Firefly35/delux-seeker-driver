@@ -1,4 +1,4 @@
-# seekerd for Linux — first version, not yet run on a Linux machine
+# seekerd for Linux — first version, not yet run with the real mouse
 
 The daemon grabs the Delux Seeker M618XSU's own input nodes (evdev
 `EVIOCGRAB`, matched by VID/PID `0x320F:0x2218`) and re-emits their events
@@ -37,6 +37,23 @@ On a non-Linux machine, the same commands build and test the portable part
 only (event translation, key resolution, shared core). CI:
 `../.github/workflows/linux.yml`.
 
+### End-to-end test
+
+`tests/e2e_uinput.cpp` runs the real `seekerd` on fake mice created through
+uinput (a "Delux" with VID/PID `320f:2218` and another mouse) and reads
+what it emits on its virtual devices: exclusive grab of the Delux only,
+remapped buttons (exact key sequences), movement and clicks passed through,
+unplug and replug, reload of a config replaced by rename, clean shutdown on
+SIGTERM. It needs root and `/dev/uinput`, so it is not part of `ctest`:
+
+```
+tests/run_e2e.sh      # from macOS or Linux, through Docker (e.g. Colima)
+```
+
+The script builds and runs it in a privileged Ubuntu 24.04 container with
+the repository mounted read-only. With Colima, the repository must be under
+the home directory (the only folder shared with the VM).
+
 ## Install
 
 ```
@@ -57,12 +74,13 @@ rule in `/etc/udev/rules.d/70-seekerd.rules` (access to the mouse and to
 
 ## Status
 
-Built and tested on macOS: the event translation (`src/remapper.cpp`, exact
-event sequences), the key tables and layout detection, the shared core.
-Not yet compiled nor run on Linux: the evdev/uinput layer
-(`src/evdev.cpp`) and the main loop (`src/main.cpp`). Their first build is
-the Linux CI job, which also checks every hard-coded event code against the
-kernel headers (`src/codes.hpp`). To check on a real machine: buttons and
-thumb wheel remapped, pointer and scrolling unchanged, other mice
-untouched, hotplug, reload, and the thumb wheel direction (`wheel_left` /
-`wheel_right`, REL_HWHEEL > 0 assumed to be "right").
+Built and tested on Linux (Ubuntu 24.04 aarch64, GCC 13, in a Colima VM):
+unit tests, the hard-coded event codes checked against the kernel headers
+(`src/codes.hpp`), and the end-to-end test above, on fake mice.
+Not covered by any test: the thumb wheel through the daemon (only the
+remapper's unit tests), a config saved in place (`IN_CLOSE_WRITE`), the
+udev rule and the systemd unit (the test runs as root), a desktop session
+(X11/Wayland seeing the virtual devices), and the real Delux. To check on a
+real machine: the buttons and the thumb wheel direction (`wheel_left` /
+`wheel_right`, REL_HWHEEL > 0 assumed to be "right"), scrolling unchanged,
+seekerd started as a user by systemd without root.

@@ -51,7 +51,7 @@ class VirtualDevice {
   enum class Kind { kPointer, kKeyboard };
   static std::optional<VirtualDevice> create(Kind kind, std::string* error);
   VirtualDevice(VirtualDevice&& other) noexcept;
-  VirtualDevice& operator=(VirtualDevice&&) = delete;
+  VirtualDevice& operator=(VirtualDevice&& other) noexcept;
   VirtualDevice(const VirtualDevice&) = delete;
   ~VirtualDevice();
 

@@ -139,6 +139,18 @@ VirtualDevice::VirtualDevice(VirtualDevice&& other) noexcept : fd_(other.fd_) {
   other.fd_ = -1;
 }
 
+VirtualDevice& VirtualDevice::operator=(VirtualDevice&& other) noexcept {
+  if (this != &other) {
+    if (fd_ >= 0) {
+      ioctl(fd_, UI_DEV_DESTROY);
+      ::close(fd_);
+    }
+    fd_ = other.fd_;
+    other.fd_ = -1;
+  }
+  return *this;
+}
+
 VirtualDevice::~VirtualDevice() {
   if (fd_ < 0) return;
   ioctl(fd_, UI_DEV_DESTROY);

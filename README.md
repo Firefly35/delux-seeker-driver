@@ -8,7 +8,7 @@ macOS.
 | Platform | Directory | Status |
 |----------|-----------|--------|
 | macOS    | [`osx64/`](osx64/README.md) | daemon `seekerd`, Seeker Panel app, `.pkg` installer |
-| Linux    | [`linux/`](linux/README.md) | first version of the daemon, not yet run on Linux |
+| Linux    | [`linux/`](linux/README.md) | daemon `seekerd`, tested end to end on fake mice, not yet with the real one |
 
 `common/` holds the portable core both platforms build: the config format
 (parsing and line-preserving editing), structured messages and their

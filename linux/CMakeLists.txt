@@ -30,6 +30,10 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
   target_link_libraries(seekerd PRIVATE seekerd_linux_core)
   add_dependencies(seekerd seekerd_locales)
 
+  # End-to-end test of the real binary on fake uinput mice. Not in ctest:
+  # it needs root and /dev/uinput (tests/run_e2e.sh runs it in a container).
+  add_executable(e2e_uinput tests/e2e_uinput.cpp)
+
   include(GNUInstallDirs)
   install(TARGETS seekerd DESTINATION ${CMAKE_INSTALL_BINDIR})
   install(DIRECTORY ${SEEKERD_COMMON_DIR}/resources/ resources/

@@ -196,9 +196,36 @@ constexpr CGFloat kMarkerRadius = 12;
               withAttributes:attrs];
 }
 
+// Light theme: a studio backdrop, lighter behind the mouse and darker toward
+// the edges, so that the black mouse stands out. Dark theme: plain window
+// background.
+- (void)drawBackdrop:(NSRect)dirty {
+  NSString* match = [self.effectiveAppearance bestMatchFromAppearancesWithNames:@[
+    NSAppearanceNameAqua, NSAppearanceNameDarkAqua
+  ]];
+  if ([match isEqualToString:NSAppearanceNameDarkAqua]) {
+    [NSColor.windowBackgroundColor setFill];
+    NSRectFill(dirty);
+    return;
+  }
+  const NSRect bounds = self.bounds;
+  const NSPoint center = {NSMidX(bounds), NSMidY(bounds) + 10};
+  NSGradient* studio = [[NSGradient alloc] initWithStartingColor:gray(0.99)
+                                                     endingColor:gray(0.86)];
+  [studio drawFromCenter:center
+                  radius:0
+                toCenter:center
+                  radius:std::hypot(bounds.size.width, bounds.size.height) / 2
+                 options:NSGradientDrawsAfterEndingLocation];
+}
+
+- (void)viewDidChangeEffectiveAppearance {
+  [super viewDidChangeEffectiveAppearance];
+  self.needsDisplay = YES;
+}
+
 - (void)drawRect:(NSRect)dirty {
-  [NSColor.windowBackgroundColor setFill];
-  NSRectFill(dirty);
+  [self drawBackdrop:dirty];
   [NSGraphicsContext saveGraphicsState];
   [[self canvasTransform] concat];
   const bool over = _artwork->leaders_over_mouse;

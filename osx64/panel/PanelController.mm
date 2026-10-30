@@ -314,6 +314,10 @@ constexpr NSInteger kCustomTag = -2;
   _errorLabel.hidden = message == nil;
 }
 
+- (void)hoverControl:(NSString*)key {
+  _mouseView.hoveredKey = key;
+}
+
 #pragma mark - Visuel
 
 - (void)showArtwork:(NSString*)identifier {

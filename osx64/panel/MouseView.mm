@@ -1,9 +1,15 @@
 #import "MouseView.h"
 #import "Localization.h"
 
+#include <cmath>
+
 namespace {
 
-NSColor* gray(CGFloat white) { return [NSColor colorWithWhite:white alpha:1]; }
+NSColor* gray(CGFloat white, CGFloat alpha = 1) {
+  return [NSColor colorWithWhite:white alpha:alpha];
+}
+
+constexpr CGFloat kMarkerRadius = 12;
 
 }  // namespace
 
@@ -15,6 +21,14 @@ NSColor* gray(CGFloat white) { return [NSColor colorWithWhite:white alpha:1]; }
   if ((self = [super initWithFrame:frame])) {
     _labels = [NSMutableDictionary dictionary];
     _artwork = &photo_artwork();
+    [self addTrackingArea:[[NSTrackingArea alloc]
+                              initWithRect:NSZeroRect
+                                   options:NSTrackingMouseMoved |
+                                           NSTrackingMouseEnteredAndExited |
+                                           NSTrackingActiveInKeyWindow |
+                                           NSTrackingInVisibleRect
+                                     owner:self
+                                  userInfo:nil]];
   }
   return self;
 }
@@ -25,6 +39,7 @@ NSColor* gray(CGFloat white) { return [NSColor colorWithWhite:white alpha:1]; }
 
 - (void)setArtwork:(const Artwork*)artwork {
   _artwork = artwork;
+  _hoveredKey = nil;
   self.needsDisplay = YES;
 }
 
@@ -44,6 +59,12 @@ NSColor* gray(CGFloat white) { return [NSColor colorWithWhite:white alpha:1]; }
 
 - (void)setSelectedKey:(NSString*)key {
   _selectedKey = [key copy];
+  self.needsDisplay = YES;
+}
+
+- (void)setHoveredKey:(NSString*)key {
+  if (key == _hoveredKey || [key isEqualToString:_hoveredKey]) return;
+  _hoveredKey = [key copy];
   self.needsDisplay = YES;
 }
 
@@ -70,23 +91,11 @@ NSColor* gray(CGFloat white) { return [NSColor colorWithWhite:white alpha:1]; }
   [NSGraphicsContext saveGraphicsState];
   [offset concat];
   _artwork->draw_mouse();
-
-  // Selected part, highlighted.
-  for (const auto& callout : _artwork->callouts) {
-    if (![callout.key isEqualToString:_selectedKey]) continue;
-    NSBezierPath* outline =
-        [NSBezierPath bezierPathWithRoundedRect:NSInsetRect(callout.part, -3, -3)
-                                        xRadius:9
-                                        yRadius:9];
-    outline.lineWidth = 3;
-    [NSColor.controlAccentColor setStroke];
-    [outline stroke];
-  }
   [NSGraphicsContext restoreGraphicsState];
 }
 
 // Leader line: vertical if the anchor is above or below the callout box,
-// otherwise from its side edge.
+// otherwise from its side edge; it stops at the marker's edge.
 - (void)drawLeader:(const Callout&)callout {
   const bool selected = [callout.key isEqualToString:_selectedKey];
   const NSRect box = callout.box;
@@ -97,9 +106,13 @@ NSColor* gray(CGFloat white) { return [NSColor colorWithWhite:white alpha:1]; }
   else
     start = {anchor.x > NSMaxX(box) ? NSMaxX(box) : NSMinX(box), NSMidY(box)};
 
+  const CGFloat length = std::hypot(anchor.x - start.x, anchor.y - start.y);
+  if (length <= kMarkerRadius) return;
+  const CGFloat keep = (length - kMarkerRadius) / length;
   NSBezierPath* leader = [NSBezierPath bezierPath];
   [leader moveToPoint:start];
-  [leader lineToPoint:anchor];
+  [leader lineToPoint:NSMakePoint(start.x + (anchor.x - start.x) * keep,
+                                  start.y + (anchor.y - start.y) * keep)];
   if (_artwork->leaders_over_mouse) {
     // Over the mouse: a dark halo keeps it readable.
     leader.lineWidth = selected ? 4 : 3;
@@ -153,17 +166,34 @@ NSColor* gray(CGFloat white) { return [NSColor colorWithWhite:white alpha:1]; }
         withAttributes:subtitle_attrs];
 }
 
-// After the mouse, to stay visible over its dark body.
-- (void)drawAnchor:(const Callout&)callout {
+// After the mouse, to stay visible over its dark body. A white ring, filled
+// with the accent color when hovered (lighter) or selected; dimmed for the
+// controls that cannot be changed.
+- (void)drawMarker:(const Callout&)callout {
   const bool selected = [callout.key isEqualToString:_selectedKey];
+  const bool hovered = callout.editable && [callout.key isEqualToString:_hoveredKey];
   const NSPoint anchor = [self toCanvas:callout.anchor];
-  NSBezierPath* dot = [NSBezierPath
-      bezierPathWithOvalInRect:NSMakeRect(anchor.x - 4, anchor.y - 4, 8, 8)];
-  [(selected ? NSColor.controlAccentColor : gray(0.75)) setFill];
-  [dot fill];
-  dot.lineWidth = 1.5;
-  [gray(0.1) setStroke];
-  [dot stroke];
+  NSBezierPath* circle = [NSBezierPath
+      bezierPathWithOvalInRect:NSMakeRect(anchor.x - kMarkerRadius,
+                                          anchor.y - kMarkerRadius,
+                                          2 * kMarkerRadius, 2 * kMarkerRadius)];
+  NSColor* accent = NSColor.controlAccentColor;
+  [(selected  ? accent
+    : hovered ? [accent colorWithAlphaComponent:0.6]
+              : gray(0, 0.3)) setFill];
+  [circle fill];
+  circle.lineWidth = selected ? 2.5 : 2;
+  [(callout.editable ? gray(1, 0.95) : gray(1, 0.45)) setStroke];
+  [circle stroke];
+  if (!callout.glyph) return;
+  NSDictionary* attrs = @{
+    NSFontAttributeName : [NSFont boldSystemFontOfSize:12],
+    NSForegroundColorAttributeName : gray(1),
+  };
+  const NSSize size = [callout.glyph sizeWithAttributes:attrs];
+  [callout.glyph drawAtPoint:NSMakePoint(anchor.x - size.width / 2,
+                                         anchor.y - size.height / 2)
+              withAttributes:attrs];
 }
 
 - (void)drawRect:(NSRect)dirty {
@@ -179,25 +209,47 @@ NSColor* gray(CGFloat white) { return [NSColor colorWithWhite:white alpha:1]; }
   [self drawMouse];
   if (over)
     for (const auto& callout : _artwork->callouts) [self drawLeader:callout];
-  for (const auto& callout : _artwork->callouts) [self drawAnchor:callout];
+  for (const auto& callout : _artwork->callouts) [self drawMarker:callout];
   [NSGraphicsContext restoreGraphicsState];
 }
 
-- (void)mouseDown:(NSEvent*)event {
+// Editable control under `event`: its marker first (markers of close
+// controls may overlap their parts), then its box or its part.
+- (NSString*)controlAt:(NSEvent*)event {
   NSAffineTransform* inverse = [self canvasTransform];
   [inverse invert];
   const NSPoint point = [inverse
       transformPoint:[self convertPoint:event.locationInWindow fromView:nil]];
   for (const auto& callout : _artwork->callouts) {
+    const NSPoint anchor = [self toCanvas:callout.anchor];
+    if (callout.editable &&
+        std::hypot(point.x - anchor.x, point.y - anchor.y) <= kMarkerRadius + 3)
+      return callout.key;
+  }
+  for (const auto& callout : _artwork->callouts) {
     if (!callout.editable) continue;
     const NSRect part = NSOffsetRect(NSInsetRect(callout.part, -4, -4),
                                      _artwork->mouse_offset.x,
                                      _artwork->mouse_offset.y);
-    if (NSPointInRect(point, callout.box) || NSPointInRect(point, part)) {
-      [self.delegate mouseView:self didSelectControl:callout.key];
-      return;
-    }
+    if (NSPointInRect(point, callout.box) || NSPointInRect(point, part))
+      return callout.key;
   }
+  return nil;
+}
+
+- (void)mouseMoved:(NSEvent*)event {
+  self.hoveredKey = [self controlAt:event];
+  [(_hoveredKey ? NSCursor.pointingHandCursor : NSCursor.arrowCursor) set];
+}
+
+- (void)mouseExited:(NSEvent*)event {
+  self.hoveredKey = nil;
+  [NSCursor.arrowCursor set];
+}
+
+- (void)mouseDown:(NSEvent*)event {
+  if (NSString* key = [self controlAt:event])
+    [self.delegate mouseView:self didSelectControl:key];
 }
 
 @end

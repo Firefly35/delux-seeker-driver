@@ -36,7 +36,7 @@ struct ViewTransform {
   }
 };
 
-const ViewTransform kThumb = {0.447, {20 - 210 * 0.447, 105 - 300 * 0.447}};
+const ViewTransform kThumb = {0.43, {-87.5, -25}};
 const ViewTransform kFinger = {0.38, {39.3, 21.6}};
 
 template <size_t N>
@@ -107,39 +107,87 @@ void draw_thumb_side() {
   const ViewTransform& t = kThumb;
   NSBezierPath* outline = shape(t, kThumbOutline);
   fill_with_shadow(outline, gray(0.13), 16, NSMakeSize(0, -5), 0.35);
+
+  // Hand rest: honeycomb texture on its top surface, above the smooth band
+  // of its front edge (kThumbRestRim).
+  NSBezierPath* rim_line = smooth_open_path(kThumbRestRim, std::size(kThumbRestRim));
+  [rim_line transformUsingAffineTransform:t.affine()];
+  NSBezierPath* above = [rim_line copy];
+  [above lineToPoint:t.at(2100, 1000)];
+  [above lineToPoint:t.at(2100, -100)];
+  [above lineToPoint:t.at(1250, -100)];
+  [above lineToPoint:t.at(1250, 1163)];
+  [above closePath];
+  [NSGraphicsContext saveGraphicsState];
+  [above addClip];
+  draw_hexes(outline, outline.bounds, 7, gray(0.3, 0.3), t.at(1650, 1000), 260,
+             true, false);
+  [NSGraphicsContext restoreGraphicsState];
+  NSBezierPath* band = [rim_line copy];
+  [band lineToPoint:t.at(2100, 1400)];
+  [band lineToPoint:t.at(1250, 1400)];
+  [band closePath];
+  [NSGraphicsContext saveGraphicsState];
+  [outline addClip];
+  [gray(0.17) setFill];
+  [band fill];
+  stroke_line(rim_line, 1, gray(0.3, 0.8));
+  [NSGraphicsContext restoreGraphicsState];
   stroke_line(outline, 1, gray(0.32));
 
   NSBezierPath* body = shape(t, kThumbBody);
   fill_with_shadow(body, gray(0.17), 10, NSMakeSize(2, -3), 0.4);
   NSGradient* matte =
-      [[NSGradient alloc] initWithColors:@[ gray(0.25), gray(0.18), gray(0.11) ]];
+      [[NSGradient alloc] initWithColors:@[ gray(0.27), gray(0.2), gray(0.12) ]];
   [matte drawInBezierPath:body angle:-80];
+
+  // Sole: the lighter strip under the bottom edge of the shell.
+  NSBezierPath* sole_line = smooth_open_path(kThumbSole, std::size(kThumbSole));
+  [sole_line transformUsingAffineTransform:t.affine()];
+  NSBezierPath* sole = [sole_line copy];
+  [sole lineToPoint:t.at(1300, 1300)];
+  [sole lineToPoint:t.at(300, 1300)];
+  [sole closePath];
+  [NSGraphicsContext saveGraphicsState];
+  [body addClip];
+  [gray(0.24) setFill];
+  [sole fill];
+  [NSGraphicsContext restoreGraphicsState];
+  stroke_line(sole_line, 1.2, gray(0.04));
+
+  // Thumb rest: wave-shaped grooves below the thumb wheel.
+  for (int k = 0; k < 6; ++k) {
+    const CGFloat x = 520 + 42 * k;
+    NSBezierPath* groove = [NSBezierPath bezierPath];
+    [groove moveToPoint:t.at(x, 690 + 6 * k)];
+    [groove curveToPoint:t.at(x - 4, 860 - 4 * k)
+           controlPoint1:t.at(x + 34, 740 + 6 * k)
+           controlPoint2:t.at(x + 30, 820 - 4 * k)];
+    stroke_line(groove, 1.6, gray(0.33, 0.55 - 0.05 * k));
+  }
   stroke_line(body, 1.2, gray(0.36));
 
   NSBezierPath* honeycomb = shape(t, kThumbHoneycomb);
-  const NSPoint glow = t.at(1300, 640);
   draw_hexes(honeycomb, NSInsetRect(honeycomb.bounds, -8, -8), 9,
-             led_blue(0.95), glow, 95, false, true, 1.5);
+             led_blue(0.95), t.at(1200, 700), 120, false, true, 1.5);
 
   draw_gloss(shape(t, kThumbRidge), -15);
-  stroke_line(polyline(t, kThumbSeam), 1.4, gray(0.03));
+  NSBezierPath* seam = smooth_open_path(kThumbSeam, std::size(kThumbSeam));
+  [seam transformUsingAffineTransform:t.affine()];
+  stroke_line(seam, 1.6, gray(0.03));
 
-  draw_disc(oval(t, 770, 425, 150, 95), oval(t, 750, 428, 108, 70));
+  draw_disc(oval(t, 808, 288, 112, 48), oval(t, 796, 276, 82, 28));
 
-  // Thumb wheel: oval dome in its socket.
-  [gray(0.02) setFill];
-  [oval(t, 702, 716, 113, 62) fill];
-  NSBezierPath* wheel = oval(t, 702, 714, 100, 50);
+  // Thumb wheel: a dome in its round socket.
+  NSBezierPath* socket = oval(t, 708, 528, 100, 90);
+  [gray(0.07) setFill];
+  [socket fill];
+  stroke_line(socket, 1, gray(0.34));
+  NSBezierPath* wheel = oval(t, 714, 532, 88, 80);
   NSGradient* dome =
-      [[NSGradient alloc] initWithStartingColor:gray(0.55) endingColor:gray(0.13)];
-  [dome drawInBezierPath:wheel relativeCenterPosition:NSMakePoint(-0.25, 0.35)];
+      [[NSGradient alloc] initWithStartingColor:gray(0.78) endingColor:gray(0.16)];
+  [dome drawInBezierPath:wheel relativeCenterPosition:NSMakePoint(0.2, -0.3)];
   stroke_line(wheel, 1, gray(0.04));
-
-  // Blue indicator light between the wheel and the honeycomb area.
-  NSBezierPath* led = [NSBezierPath bezierPath];
-  [led moveToPoint:t.at(938, 615)];
-  [led lineToPoint:t.at(972, 645)];
-  stroke_line(led, 2.5, led_blue(1));
 
   draw_key(shape(t, kThumbButtonFront));
   draw_key(shape(t, kThumbButtonBack));
@@ -238,16 +286,16 @@ void draw_finger_side() {
 std::vector<Callout> thumb_callouts() {
   const ViewTransform& t = kThumb;
   return {
-      {@"dpi", @"control.dpi", t.at(750, 428), t.rect(620, 330, 920, 520),
-       {{240, 20}, {180, 54}}, false, @"subtitle.mouse_managed"},
-      {@"wheel_left", @"control.wheel_left_short", t.at(690, 708),
-       t.rect(589, 654, 815, 778), {{540, 20}, {200, 54}}, true, nil},
-      {@"wheel_right", @"control.wheel_right_short", t.at(714, 722),
-       t.rect(589, 654, 815, 778), {{540, 88}, {200, 54}}, true, nil},
-      {@"button5", @"control.button5", t.at(672, 995), t.rect(592, 902, 755, 1088),
+      {@"dpi", @"control.dpi", t.at(796, 276), t.rect(696, 240, 920, 336),
+       {{20, 44}, {170, 54}}, false, @"subtitle.mouse_managed"},
+      {@"wheel_left", @"control.wheel_left_short", t.at(670, 532),
+       t.rect(610, 440, 714, 620), {{230, 20}, {180, 54}}, true, nil, @"←"},
+      {@"wheel_right", @"control.wheel_right_short", t.at(758, 532),
+       t.rect(714, 440, 810, 620), {{580, 20}, {180, 54}}, true, nil, @"→"},
+      {@"button5", @"control.button5", t.at(640, 935), t.rect(566, 854, 714, 1014),
        {{90, 526}, {200, 54}}, true, nil},
-      {@"button4", @"control.button4", t.at(887, 1050),
-       t.rect(788, 972, 988, 1128), {{300, 526}, {200, 54}}, true, nil},
+      {@"button4", @"control.button4", t.at(815, 1000),
+       t.rect(720, 912, 907, 1085), {{300, 526}, {200, 54}}, true, nil},
   };
 }
 

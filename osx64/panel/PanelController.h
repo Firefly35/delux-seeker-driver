@@ -6,6 +6,8 @@
 @property(nonatomic, readonly) NSWindow* window;
 - (instancetype)initWithConfigPath:(NSString*)path;
 - (void)selectControl:(NSString*)key;
+// Shows `key` as hovered (--snapshot renders, no pointer there).
+- (void)hoverControl:(NSString*)key;
 // Artwork identifier (see all_artworks()). useArtwork: stores it in the
 // preferences, showArtwork: does not (--snapshot renders).
 - (void)useArtwork:(NSString*)identifier;

@@ -10,11 +10,12 @@
 struct Callout {
   NSString* key;            // middle, button4… or decoration (left, right…)
   NSString* title_key;      // catalog key of the displayed name
-  NSPoint anchor;           // mouse space
-  NSRect part;              // mouse space: part highlighted when selected
+  NSPoint anchor;           // mouse space: center of the circular marker
+  NSRect part;              // mouse space: clickable area of the part
   NSRect box;               // canvas space: callout box
   bool editable;
   NSString* subtitle_key;   // catalog key, read-only callouts only
+  NSString* glyph = nil;    // drawn inside the marker (thumb wheel arrows)
 };
 
 struct Artwork {

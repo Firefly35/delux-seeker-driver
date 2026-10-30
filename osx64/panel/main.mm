@@ -101,6 +101,8 @@ int main(int argc, const char* argv[]) {
       [delegate.controller showArtwork:artwork];
     if (NSString* select = argument_after(args, @"--select"))
       [delegate.controller selectControl:select];
+    if (NSString* hover = argument_after(args, @"--hover"))
+      [delegate.controller hoverControl:hover];
     if (NSString* out = argument_after(args, @"--snapshot"))
       return snapshot(delegate.controller, out,
                       argument_after(args, @"--appearance"));

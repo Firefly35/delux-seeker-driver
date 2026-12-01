@@ -18,11 +18,12 @@ struct Message {
 // the message key, for debugging only.
 class ConfigError : public std::runtime_error {
  public:
-  explicit ConfigError(Message message, int line = 0, std::string path = "")
-      : std::runtime_error(message.key),
-        message(std::move(message)),
-        line(line),
-        path(std::move(path)) {}
+  explicit ConfigError(Message error_message, int error_line = 0,
+                       std::string error_path = "")
+      : std::runtime_error(error_message.key),
+        message(std::move(error_message)),
+        line(error_line),
+        path(std::move(error_path)) {}
 
   Message message;
   int line;

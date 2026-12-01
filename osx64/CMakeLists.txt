@@ -57,7 +57,9 @@ install(DIRECTORY ${SEEKERD_COMMON_DIR}/resources/ resources/
 add_executable(seeker_panel MACOSX_BUNDLE panel/main.mm panel/MouseView.mm
                panel/PanelController.mm panel/Artwork.mm
                panel/ArtworkStylized.mm panel/ArtworkPhoto.mm
-               panel/ArtworkViews.mm ${LOCALE_FILES})
+               panel/ArtworkViews.mm panel/AppKitCanvas.mm ${LOCALE_FILES})
+set_source_files_properties(panel/AppKitCanvas.mm PROPERTIES
+  COMPILE_OPTIONS "${SEEKERD_STRICT_WARNINGS}")
 foreach(file ${LOCALE_FILES})
   get_filename_component(lproj ${file} DIRECTORY)
   get_filename_component(lproj ${lproj} NAME)
@@ -70,7 +72,8 @@ set_target_properties(seeker_panel PROPERTIES
   MACOSX_BUNDLE_GUI_IDENTIFIER "com.loic.seekerpanel"
   MACOSX_BUNDLE_SHORT_VERSION_STRING "${PROJECT_VERSION}")
 target_compile_options(seeker_panel PRIVATE -fobjc-arc)
-target_link_libraries(seeker_panel PRIVATE seekerd_core seekerd_i18n ${APPKIT})
+target_link_libraries(seeker_panel PRIVATE seekerd_core seekerd_i18n seekerd_artwork
+                      ${APPKIT})
 
 # Installer: cmake --build build --target pkg → build/SeekerDriver-<version>.pkg
 add_custom_target(pkg

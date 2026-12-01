@@ -1,5 +1,8 @@
 # seekerd for Linux — first version, not yet run with the real mouse
 
+Two programs: the daemon `seekerd`, which remaps the buttons, and
+`seeker-panel`, its settings panel (Qt 6).
+
 The daemon grabs the Delux Seeker M618XSU's own input nodes (evdev
 `EVIOCGRAB`, matched by VID/PID `0x320F:0x2218`) and re-emits their events
 through two uinput virtual devices: a pointer that clones the mouse, and a
@@ -23,9 +26,35 @@ in `../osx64/seekerd.conf.example`), parsed by the shared core in
 The config is reloaded when the file changes (inotify) or on `SIGHUP`; the
 mouse is picked up again when it is plugged back in.
 
+## Settings panel
+
+`seeker-panel` edits the config file like the macOS Seeker Panel, with the
+same mouse visuals (shared drawing, `../common/src/MouseViews.cpp`): click
+a control on the mouse, then pick its action. The file is re-read before
+each change, validated with seekerd's parser (an invalid action is refused
+and the file left untouched), and written atomically; seekerd reloads it by
+itself. The status bar shows whether seekerd is running.
+
+Actions offered: navigation (`alt+left`…), editing (`ctrl+c`…), media keys,
+and a custom action. On GNOME (`XDG_CURRENT_DESKTOP` naming GNOME), a "GNOME
+desktop" group adds GNOME's default shortcuts (overview `cmd+s`,
+applications, workspaces, lock): they are wrong if the user changed them.
+`cmd` is the Super key.
+
+Visual checks without a screen:
+`QT_QPA_PLATFORM=offscreen seeker-panel --view thumb|finger --select button4
+--hover wheel_left --appearance light|dark --snapshot out.png`.
+
+Qt 6 is under the LGPLv3: the panel links it dynamically (the distribution's
+Qt libraries); a binary distribution must ship the LGPL notice and let users
+replace those libraries.
+
 ## Build and test
 
-From this `linux/` directory (needs CMake ≥ 3.20 and a C++20 compiler):
+From this `linux/` directory (needs CMake ≥ 3.20 and a C++20 compiler; the
+panel also needs Qt 6 Widgets, e.g. `qt6-base-dev` and, for its test,
+`qt6-qpa-plugins` on Debian and Ubuntu — without Qt, only the daemon is
+built, unless `-DSEEKERD_REQUIRE_PANEL=ON` makes it an error):
 
 ```
 cmake -B build -DCMAKE_BUILD_TYPE=Release
@@ -34,8 +63,12 @@ ctest --test-dir build
 ```
 
 On a non-Linux machine, the same commands build and test the portable part
-only (event translation, key resolution, shared core). CI:
-`../.github/workflows/linux.yml`.
+only (event translation, key resolution, panel actions, shared core). CI:
+`../.github/workflows/linux.yml` (Qt required there).
+
+`tests/TestPanelWindow.cpp` drives the real panel window without a screen:
+a click on a marker selects its control, the action radios and the custom
+field write the config, a rejected action leaves it untouched.
 
 ### End-to-end test
 
@@ -65,7 +98,8 @@ systemctl --user enable --now seekerd
 journalctl --user -u seekerd -f      # log
 ```
 
-This installs `seekerd` in `/usr/local/bin` with its catalogs, the udev
+This installs `seekerd` and `seeker-panel` (with its desktop entry, under
+`share/applications`) in `/usr/local/bin` with their catalogs, the udev
 rule in `/etc/udev/rules.d/70-seekerd.rules` (access to the mouse and to
 `/dev/uinput` for the user at the seat, no root needed), `uinput` in
 `/usr/local/lib/modules-load.d` (loaded at boot), and the systemd user unit.
@@ -74,9 +108,11 @@ rule in `/etc/udev/rules.d/70-seekerd.rules` (access to the mouse and to
 
 ## Status
 
-Built and tested on Linux (Ubuntu 24.04 aarch64, GCC 13, in a Colima VM):
-unit tests, the hard-coded event codes checked against the kernel headers
-(`src/codes.hpp`), and the end-to-end test above, on fake mice.
+Built and tested on Linux (Ubuntu 24.04 aarch64, GCC 13, Qt 6.4, in a
+Colima VM): unit tests, the hard-coded event codes checked against the
+kernel headers (`src/codes.hpp`), the end-to-end test above on fake mice,
+and the panel window test. The panel has only been seen as offscreen
+snapshots, not on a desktop (hover, cursor, real theme, HiDPI scaling).
 Not covered by any test: the thumb wheel through the daemon (only the
 remapper's unit tests), a config saved in place (`IN_CLOSE_WRITE`), the
 udev rule and the systemd unit (the test runs as root), a desktop session

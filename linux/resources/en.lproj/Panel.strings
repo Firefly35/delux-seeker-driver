@@ -1,0 +1,61 @@
+/* Seeker Panel for Linux — English, the reference language. */
+
+/* Mouse controls (shared drawing, common/src/MouseViews.cpp) */
+"control.left" = "Left click";
+"control.right" = "Right click";
+"control.middle" = "Wheel click";
+"control.button4" = "Rear button";
+"control.button5" = "Front button";
+"control.dpi" = "DPI button";
+"control.wheel_left_short" = "Thumb wheel ←";
+"control.wheel_right_short" = "Thumb wheel →";
+"subtitle.read_only" = "Not editable";
+"subtitle.mouse_managed" = "Handled by the mouse";
+"view.thumb" = "Thumb side";
+"view.finger" = "Finger side";
+
+/* Actions. GNOME: the default shortcuts of GNOME 40 and later. */
+"preset.group.gnome" = "GNOME desktop";
+"preset.group.navigation" = "Navigation";
+"preset.group.editing" = "Editing";
+"preset.group.media" = "Media";
+"preset.gnome_overview" = "Activities overview (Super+S)";
+"preset.gnome_applications" = "Show applications (Super+A)";
+"preset.gnome_workspace_left" = "Previous workspace";
+"preset.gnome_workspace_right" = "Next workspace";
+"preset.gnome_lock" = "Lock screen";
+"preset.back" = "Back (Alt+←)";
+"preset.forward" = "Forward (Alt+→)";
+"preset.previous_tab" = "Previous tab";
+"preset.next_tab" = "Next tab";
+"preset.close_window" = "Close (Ctrl+W)";
+"preset.copy" = "Copy";
+"preset.paste" = "Paste";
+"preset.cut" = "Cut";
+"preset.undo" = "Undo";
+"preset.redo" = "Redo";
+"preset.play_pause" = "Play / Pause";
+"preset.next_track" = "Next track";
+"preset.previous_track" = "Previous track";
+"preset.volume_up" = "Volume +";
+"preset.volume_down" = "Volume −";
+"preset.mute" = "Mute";
+
+/* Panel */
+"panel.window_title" = "Seeker Panel — Delux M618XSU";
+"panel.default.middle" = "Default (middle click)";
+"panel.default.button4" = "Default (button 4)";
+"panel.default.button5" = "Default (button 5)";
+"panel.default.wheel" = "Default (horizontal scrolling)";
+"panel.hint.wheel" = "A direction assigned to an action no longer sends horizontal scrolling; the other direction is unchanged.";
+"panel.hint.button" = "“Default” gives the button back its original function.";
+"panel.custom" = "Custom";
+"panel.apply" = "Apply";
+"panel.syntax" = "Syntax: key <modifiers+key> (ctrl, shift, alt, cmd = Super; left, space, f5, or a character), media <key>.";
+"panel.config_invalid" = "Invalid config — %1$@. Fix the file: the panel will not write anything until then.";
+"panel.action.default" = "Default";
+"panel.action.custom" = "Custom: %1$@";
+"panel.current_action" = "Current action: %1$@";
+"panel.enter_action" = "Enter an action, e.g. “key ctrl+shift+k”.";
+"panel.status.running" = "● seekerd running (PID %1$@) — changes apply immediately";
+"panel.status.stopped" = "○ seekerd not running — changes will apply when it starts";

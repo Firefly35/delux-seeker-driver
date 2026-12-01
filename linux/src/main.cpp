@@ -18,6 +18,7 @@
 #include "codes.hpp"
 #include "config.hpp"
 #include "evdev.hpp"
+#include "host_linux.hpp"
 #include "i18n.hpp"
 #include "keymap_linux.hpp"
 #include "localized.hpp"
@@ -26,27 +27,6 @@
 namespace fs = std::filesystem;
 
 namespace {
-
-std::string default_config_path() {
-  const char* home = std::getenv("HOME");
-  return std::string(home ? home : "") + "/.config/seekerd.conf";
-}
-
-// Catalogs next to the executable (build tree), then installed ones.
-void init_i18n_linux() {
-  std::error_code ec;
-  const fs::path exe = fs::read_symlink("/proc/self/exe", ec);
-  const fs::path dir = exe.parent_path();
-  for (const fs::path& candidate :
-       {dir / "locales", dir / ".." / "share" / "seekerd" / "locales"}) {
-    if (fs::is_directory(candidate / "en.lproj", ec)) {
-      i18n::set_directories({fs::weakly_canonical(candidate, ec).string()});
-      return;
-    }
-  }
-  std::fprintf(stderr, "seekerd: localization catalogs not found, messages "
-                       "are shown as keys\n");
-}
 
 std::string hex_id(uint16_t vendor, uint16_t product) {
   char text[16];

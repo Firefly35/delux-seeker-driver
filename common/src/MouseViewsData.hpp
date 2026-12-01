@@ -1,15 +1,27 @@
-#pragma once
+/*!************************************************************
+ * \file
+ * \brief     Outlines of the mouse traced on Loïc's photos
+ * \details   Thumb-side and finger-side views, both cut out on a white
+ *            background, in photo pixels (2000×1500). Silhouettes extracted
+ *            automatically (threshold, hole filling, boundary tracing);
+ *            joins and details traced by hand on a grid. Drawn by
+ *            MouseViews.cpp.
+ * \copyright (C) Copyright Loniric Studios\n
+ *            This software is the confidential and proprietary
+ *            information of Loniric Studios. You shall not disclose such
+ *            confidential information and shall use it only in
+ *            accordance with the terms of the license agreement
+ *            you entered into with Loniric Studios.
+ ***************************************************************/
 
-// Outlines traced on Loïc's photos, in photo pixels (2000×1500): thumb-side
-// and finger-side views, both cut out on a white background. Silhouettes
-// extracted automatically (threshold, hole filling, boundary tracing); joins
-// and details traced by hand on a grid.
+#ifndef SEEKERD_MOUSEVIEWSDATA_HPP
+#define SEEKERD_MOUSEVIEWSDATA_HPP
 
-#import <AppKit/AppKit.h>
+#include "CanvasTypes.hpp"
 
-namespace views_data {
+namespace loniric::seekerd::mousedata {
 
-const NSPoint kThumbOutline[] = {
+const Point THUMB_OUTLINE[] = {
     {838, 238}, {860, 240}, {883, 245}, {906, 245}, {929, 249}, {950, 257},
     {972, 266}, {992, 277}, {1008, 282}, {1018, 298}, {1036, 314},
     {1048, 330}, {1061, 348}, {1076, 364}, {1087, 385}, {1099, 405},
@@ -48,7 +60,7 @@ const NSPoint kThumbOutline[] = {
     {824, 240},
 };
 
-const NSPoint kThumbBody[] = {
+const Point THUMB_BODY[] = {
     {838, 238}, {860, 240}, {883, 245}, {906, 245}, {929, 249}, {950, 257},
     {972, 266}, {992, 277}, {1008, 282}, {1018, 298}, {1036, 314},
     {1048, 330}, {1061, 348}, {1076, 364}, {1087, 385}, {1099, 405},
@@ -76,7 +88,7 @@ const NSPoint kThumbBody[] = {
     {824, 240},
 };
 
-const NSPoint kThumbRidge[] = {
+const Point THUMB_RIDGE[] = {
     {369, 892}, {367, 878}, {365, 855}, {362, 835}, {360, 811}, {357, 787},
     {354, 763}, {352, 739}, {349, 715}, {347, 691}, {345, 667}, {344, 642},
     {344, 620}, {343, 595}, {343, 570}, {345, 546}, {350, 523}, {356, 500},
@@ -90,7 +102,7 @@ const NSPoint kThumbRidge[] = {
     {382, 880},
 };
 
-const NSPoint kThumbHoneycomb[] = {
+const Point THUMB_HONEYCOMB[] = {
     {1035, 355}, {1040, 420}, {1050, 500}, {1070, 580}, {1095, 650},
     {1130, 730}, {1175, 820}, {1225, 910}, {1270, 985}, {1310, 1030},
     {1360, 1030}, {1405, 1000}, {1425, 940}, {1425, 860}, {1410, 800},
@@ -102,7 +114,7 @@ const NSPoint kThumbHoneycomb[] = {
     {1048, 330},
 };
 
-const NSPoint kFingerOutline[] = {
+const Point FINGER_OUTLINE[] = {
     {57, 1058}, {82, 989}, {107, 953}, {132, 925}, {157, 901}, {182, 882},
     {207, 862}, {232, 845}, {257, 830}, {282, 817}, {307, 806}, {332, 796},
     {357, 788}, {382, 780}, {407, 774}, {432, 769}, {457, 764}, {482, 760},
@@ -132,7 +144,7 @@ const NSPoint kFingerOutline[] = {
     {182, 1264}, {157, 1247}, {132, 1227}, {107, 1203}, {82, 1169}, {57, 1100},
 };
 
-const NSPoint kFingerBody[] = {
+const Point FINGER_BODY[] = {
     {630, 720}, {690, 620}, {780, 525}, {880, 445}, {960, 365}, {1010, 280},
     {1050, 200}, {1100, 140}, {1150, 100}, {1215, 58}, {1232, 67}, {1257, 55},
     {1282, 55}, {1307, 58}, {1332, 64}, {1357, 69}, {1382, 77}, {1407, 96},
@@ -145,7 +157,7 @@ const NSPoint kFingerBody[] = {
     {820, 1040}, {700, 975}, {640, 930}, {610, 860}, {607, 800},
 };
 
-const NSPoint kFingerTrim[] = {
+const Point FINGER_TRIM[] = {
     {1257, 55}, {1282, 55}, {1307, 58}, {1332, 64}, {1357, 69}, {1382, 77},
     {1407, 96}, {1432, 104}, {1457, 114}, {1482, 123}, {1507, 133}, {1532, 140},
     {1557, 151}, {1582, 165}, {1607, 179}, {1632, 191}, {1657, 208},
@@ -156,54 +168,56 @@ const NSPoint kFingerTrim[] = {
     {1500, 190}, {1425, 128}, {1370, 95}, {1300, 82}, {1250, 80},
 };
 
-const NSPoint kFingerHoneycomb[] = {
+const Point FINGER_HONEYCOMB[] = {
     {1095, 150}, {1110, 200}, {1095, 250}, {1060, 320}, {1020, 400}, {975, 470},
     {925, 540}, {870, 610}, {810, 680}, {760, 750}, {720, 810}, {690, 860},
     {650, 880}, {625, 830}, {630, 760}, {670, 670}, {740, 580}, {820, 505},
     {900, 440}, {970, 370}, {1020, 290}, {1055, 210},
 };
 
-const NSPoint kThumbSeam[] = {
+const Point THUMB_SEAM[] = {
     {854, 332}, {890, 360}, {922, 408}, {950, 488}, {970, 544}, {986, 600},
     {1002, 656}, {1016, 712}, {1050, 780}, {1086, 871}, {1123, 962},
     {1159, 1053}, {1186, 1153},
 };
 
-const NSPoint kThumbButtonFront[] = {
+const Point THUMB_BUTTON_FRONT[] = {
     {600, 856}, {650, 868}, {700, 893}, {712, 915}, {706, 965}, {690, 1010},
     {672, 1012}, {630, 995}, {585, 975}, {570, 950}, {568, 890}, {578, 862},
 };
 
-const NSPoint kThumbButtonBack[] = {
+const Point THUMB_BUTTON_BACK[] = {
     {760, 914}, {830, 930}, {885, 952}, {903, 975}, {905, 1020}, {895, 1068},
     {870, 1083}, {800, 1065}, {735, 1042}, {722, 1010}, {722, 950},
     {735, 920},
 };
 
 // Open lines: bottom edge of the shell, front edge of the hand rest.
-const NSPoint kThumbSole[] = {
+const Point THUMB_SOLE[] = {
     {380, 905}, {450, 939}, {541, 998}, {586, 1035}, {723, 1098}, {859, 1139},
     {995, 1162}, {1132, 1166}, {1195, 1157}, {1268, 1144},
 };
 
-const NSPoint kThumbRestRim[] = {
+const Point THUMB_REST_RIM[] = {
     {1282, 1163}, {1350, 1172}, {1450, 1185}, {1550, 1193}, {1650, 1196},
     {1750, 1190}, {1830, 1172}, {1890, 1140}, {1925, 1100}, {1942, 1065},
 };
 
-const NSPoint kFingerBackSeam[] = {
+const Point FINGER_BACK_SEAM[] = {
     {1240, 80}, {1205, 130}, {1175, 210}, {1150, 300}, {1115, 410}, {1065, 510},
     {1000, 600}, {935, 670}, {860, 745}, {795, 825}, {745, 900}, {712, 975},
 };
 
-const NSPoint kFingerBaseSeam[] = {
+const Point FINGER_BASE_SEAM[] = {
     {790, 1035}, {1000, 1068}, {1250, 1072}, {1500, 1030}, {1640, 955},
 };
 
-const NSPoint kFingerRim[] = {
+const Point FINGER_RIM[] = {
     {57, 1058}, {150, 1150}, {300, 1235}, {500, 1290}, {750, 1330},
     {1000, 1340}, {1250, 1320}, {1500, 1270}, {1650, 1210}, {1745, 1140},
     {1790, 1060}, {1804, 1000},
 };
 
-}  // namespace views_data
+} // namespace loniric::seekerd::mousedata
+
+#endif //SEEKERD_MOUSEVIEWSDATA_HPP

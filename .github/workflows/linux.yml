@@ -13,8 +13,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Install Qt 6
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qt6-base-dev qt6-qpa-plugins
+
       - name: Configure
-        run: cmake -S linux -B linux/build -DCMAKE_BUILD_TYPE=Release
+        run: cmake -S linux -B linux/build -DCMAKE_BUILD_TYPE=Release -DSEEKERD_REQUIRE_PANEL=ON
 
       - name: Build
         run: cmake --build linux/build --parallel

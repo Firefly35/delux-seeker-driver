@@ -55,7 +55,9 @@ remembered):
   are redrawn as vectors from two of Loïc's photos, one of them cut out on
   a white background for the finger side: silhouettes extracted
   automatically, details traced by hand on a grid
-  (`panel/ArtworkViewsData.h`).
+  (`../common/src/MouseViewsData.hpp`). The drawing itself is shared with
+  the Linux panel (`../common/src/MouseViews.cpp`, through the `ICanvas`
+  interface) and drawn here by `panel/AppKitCanvas.mm`.
 - **top view (v2)**: outlines projected from the 3D model
   `../assets/delux_seeker_mouse.glb` (generated with Tripo) by
   `tools/glb_top_contours.py`. A vertical mouse seen from straight above

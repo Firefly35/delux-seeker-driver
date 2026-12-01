@@ -1,0 +1,61 @@
+/* Seeker Panel pour Linux — français. */
+
+/* Contrôles de la souris (dessin partagé, common/src/MouseViews.cpp) */
+"control.left" = "Clic gauche";
+"control.right" = "Clic droit";
+"control.middle" = "Clic molette";
+"control.button4" = "Bouton arrière";
+"control.button5" = "Bouton avant";
+"control.dpi" = "Bouton DPI";
+"control.wheel_left_short" = "Molette pouce ←";
+"control.wheel_right_short" = "Molette pouce →";
+"subtitle.read_only" = "Non modifiable";
+"subtitle.mouse_managed" = "Géré par la souris";
+"view.thumb" = "Côté pouce";
+"view.finger" = "Côté doigts";
+
+/* Actions. GNOME : raccourcis par défaut de GNOME 40 et suivants. */
+"preset.group.gnome" = "Bureau GNOME";
+"preset.group.navigation" = "Navigation";
+"preset.group.editing" = "Édition";
+"preset.group.media" = "Multimédia";
+"preset.gnome_overview" = "Vue d'ensemble (Super+S)";
+"preset.gnome_applications" = "Afficher les applications (Super+A)";
+"preset.gnome_workspace_left" = "Espace de travail précédent";
+"preset.gnome_workspace_right" = "Espace de travail suivant";
+"preset.gnome_lock" = "Verrouiller l'écran";
+"preset.back" = "Précédent (Alt+←)";
+"preset.forward" = "Suivant (Alt+→)";
+"preset.previous_tab" = "Onglet précédent";
+"preset.next_tab" = "Onglet suivant";
+"preset.close_window" = "Fermer (Ctrl+W)";
+"preset.copy" = "Copier";
+"preset.paste" = "Coller";
+"preset.cut" = "Couper";
+"preset.undo" = "Annuler";
+"preset.redo" = "Rétablir";
+"preset.play_pause" = "Lecture / Pause";
+"preset.next_track" = "Piste suivante";
+"preset.previous_track" = "Piste précédente";
+"preset.volume_up" = "Volume +";
+"preset.volume_down" = "Volume −";
+"preset.mute" = "Muet";
+
+/* Panneau */
+"panel.window_title" = "Seeker Panel — Delux M618XSU";
+"panel.default.middle" = "Par défaut (clic milieu)";
+"panel.default.button4" = "Par défaut (bouton 4)";
+"panel.default.button5" = "Par défaut (bouton 5)";
+"panel.default.wheel" = "Par défaut (défilement horizontal)";
+"panel.hint.wheel" = "Une direction associée à une action n'envoie plus de défilement horizontal ; l'autre direction reste inchangée.";
+"panel.hint.button" = "« Par défaut » rend au bouton sa fonction d'origine.";
+"panel.custom" = "Personnalisé";
+"panel.apply" = "Appliquer";
+"panel.syntax" = "Syntaxe : key <modificateurs+touche> (ctrl, shift, alt, cmd = Super ; left, space, f5, ou un caractère), media <touche>.";
+"panel.config_invalid" = "Config invalide — %1$@. Corrige le fichier : le panneau n'écrira rien d'ici là.";
+"panel.action.default" = "Par défaut";
+"panel.action.custom" = "Personnalisé : %1$@";
+"panel.current_action" = "Action actuelle : %1$@";
+"panel.enter_action" = "Saisis une action, ex. « key ctrl+shift+k ».";
+"panel.status.running" = "● seekerd actif (PID %1$@) — les changements s'appliquent immédiatement";
+"panel.status.stopped" = "○ seekerd non lancé — les changements seront pris en compte à son démarrage";

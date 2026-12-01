@@ -8,12 +8,14 @@ macOS.
 | Platform | Directory | Status |
 |----------|-----------|--------|
 | macOS    | [`osx64/`](osx64/README.md) | daemon `seekerd`, Seeker Panel app, `.pkg` installer |
-| Linux    | [`linux/`](linux/README.md) | daemon `seekerd`, tested end to end on fake mice, not yet with the real one |
+| Linux    | [`linux/`](linux/README.md) | daemon `seekerd` (tested end to end on fake mice), Seeker Panel (Qt 6); not yet run with the real mouse |
 
 `common/` holds the portable core both platforms build: the config format
 (parsing and line-preserving editing), structured messages and their
-localization (shared catalogs in `common/resources`). Each platform supplies
-its own key codes and its own catalogs on top.
+localization (shared catalogs in `common/resources`), and the drawing of the
+mouse in the panels (thumb-side and finger-side views, drawn through the
+`ICanvas` interface, implemented over AppKit and over Qt). Each platform
+supplies its own key codes, catalogs and canvas on top.
 
 `assets/` holds the photos and the 3D model of the mouse that the macOS
 panel's visuals were drawn from.

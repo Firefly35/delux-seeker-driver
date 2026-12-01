@@ -9,6 +9,24 @@ add_library(seekerd_common STATIC
 target_include_directories(seekerd_common PUBLIC src)
 target_compile_features(seekerd_common PUBLIC cxx_std_20)
 
+# Warnings of the coding rules, as errors, for the code written to them.
+set(SEEKERD_STRICT_WARNINGS
+    -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsuggest-override -Werror
+    $<$<CXX_COMPILER_ID:AppleClang,Clang>:-Winconsistent-missing-override>)
+set(SEEKERD_STRICT_WARNINGS ${SEEKERD_STRICT_WARNINGS} PARENT_SCOPE)
+
+# Shared drawing of the mouse (panels of both platforms), through ICanvas.
+add_library(seekerd_artwork STATIC
+  src/CanvasTypes.cpp src/Path.cpp src/MouseViews.cpp)
+target_include_directories(seekerd_artwork PUBLIC src)
+target_compile_features(seekerd_artwork PUBLIC cxx_std_20)
+target_compile_options(seekerd_artwork PRIVATE ${SEEKERD_STRICT_WARNINGS})
+
+add_executable(TestPath tests/TestPath.cpp)
+target_link_libraries(TestPath PRIVATE seekerd_artwork)
+target_compile_options(TestPath PRIVATE ${SEEKERD_STRICT_WARNINGS})
+add_test(NAME path COMMAND TestPath)
+
 # Shared catalogs, merged by each platform with its own.
 set(SEEKERD_COMMON_DIR ${CMAKE_CURRENT_SOURCE_DIR} PARENT_SCOPE)
 set(SEEKERD_COMMON_LOCALE_FILES

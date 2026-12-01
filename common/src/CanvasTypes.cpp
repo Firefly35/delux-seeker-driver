@@ -1,19 +1,15 @@
 /*!************************************************************
  * \file
  * \brief     This file contains the helpers of the drawing value types
- * \copyright (C) Copyright Loniric Studios\n
- *            This software is the confidential and proprietary
- *            information of Loniric Studios. You shall not disclose such
- *            confidential information and shall use it only in
- *            accordance with the terms of the license agreement
- *            you entered into with Loniric Studios.
+ * \copyright Copyright (c) 2026 Loïc Touraine\n
+ *            SPDX-License-Identifier: MIT
  ***************************************************************/
 
 #include "CanvasTypes.hpp"
 
 #include <cstddef>
 
-namespace loniric::seekerd {
+namespace org::seekerd {
 
 Gradient evenGradient(const std::vector<Color> & colors)
 {
@@ -30,4 +26,4 @@ Gradient evenGradient(const std::vector<Color> & colors)
     return gradient;
 }
 
-} // namespace loniric::seekerd
+} // namespace org::seekerd

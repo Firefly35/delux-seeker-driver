@@ -2,8 +2,7 @@
 
 const std::vector<const Artwork*>& all_artworks() {
   static const std::vector<const Artwork*> artworks = {
-      &views_thumb_artwork(), &views_finger_artwork(), &photo_artwork(),
-      &stylized_artwork()};
+      &views_thumb_artwork(), &views_finger_artwork(), &stylized_artwork()};
   return artworks;
 }
 

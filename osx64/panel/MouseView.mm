@@ -20,7 +20,7 @@ constexpr CGFloat kMarkerRadius = 12;
 - (instancetype)initWithFrame:(NSRect)frame {
   if ((self = [super initWithFrame:frame])) {
     _labels = [NSMutableDictionary dictionary];
-    _artwork = &photo_artwork();
+    _artwork = &views_thumb_artwork();
     [self addTrackingArea:[[NSTrackingArea alloc]
                               initWithRect:NSZeroRect
                                    options:NSTrackingMouseMoved |

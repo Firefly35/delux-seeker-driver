@@ -42,26 +42,23 @@ Every choice is applied immediately:
 - it validates the result with seekerd's own parser, and writes nothing if
   the config is rejected (the error is shown in red);
 - it writes the file atomically, then posts the Darwin notification
-  `com.loic.seekerd.reload`.
+  `io.github.firefly35.seekerd.reload`.
 
 seekerd then reloads its config without restarting. If the new config is
 invalid, it keeps the previous mapping and says so in its log. The panel's
 status bar shows whether seekerd is running.
 
-Three visuals are available from the **Présentation** menu (the choice is
+Two visuals are available from the **Présentation** menu (the choice is
 remembered):
 - **3/4 views from photos (v3)**, the default: a thumb-side view and a
   finger-side view, toggled with the selector at the top left. The shapes
   are redrawn as vectors from two of Loïc's photos, one of them cut out on
   a white background for the finger side: silhouettes extracted
   automatically, details traced by hand on a grid
-  (`../common/src/MouseViewsData.hpp`). The drawing itself is shared with
+  (`../common/src/MouseViewsData.hpp`); the photos themselves are not in
+  the repository. The drawing itself is shared with
   the Linux panel (`../common/src/MouseViews.cpp`, through the `ICanvas`
   interface) and drawn here by `panel/AppKitCanvas.mm`.
-- **top view (v2)**: outlines projected from the 3D model
-  `../assets/delux_seeker_mouse.glb` (generated with Tripo) by
-  `tools/glb_top_contours.py`. A vertical mouse seen from straight above
-  is hard to read, hence v3.
 - **stylized (v1)**: the first drawing, made without any photo, kept
   unchanged.
 
@@ -163,6 +160,6 @@ The package and its binaries are not signed with a Developer ID, so:
   remove both, and allow notarization.
 
 Without the package, `sudo cmake --install build` installs seekerd and its
-catalogs only; the agent is `launchd/com.loic.seekerd.plist`. Without its
-catalogs, seekerd still runs but prints message keys followed by their
-arguments.
+catalogs only; the agent is `launchd/io.github.firefly35.seekerd.plist`.
+Without its catalogs, seekerd still runs but prints message keys followed
+by their arguments.

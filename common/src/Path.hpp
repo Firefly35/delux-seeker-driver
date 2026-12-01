@@ -3,12 +3,8 @@
  * \brief     This file contains the definition of the Path class
  * \details   A vector path, recorded portably and converted by each
  *            ICanvas implementation into its platform's path type.
- * \copyright (C) Copyright Loniric Studios\n
- *            This software is the confidential and proprietary
- *            information of Loniric Studios. You shall not disclose such
- *            confidential information and shall use it only in
- *            accordance with the terms of the license agreement
- *            you entered into with Loniric Studios.
+ * \copyright Copyright (c) 2026 Loïc Touraine\n
+ *            SPDX-License-Identifier: MIT
  ***************************************************************/
 
 #ifndef SEEKERD_PATH_HPP
@@ -20,7 +16,7 @@
 
 #include "CanvasTypes.hpp"
 
-namespace loniric::seekerd {
+namespace org::seekerd {
 
 enum class PathElementType { MoveTo, LineTo, CurveTo, Close, Oval, RoundedRect };
 
@@ -86,6 +82,6 @@ Path smoothOpenPath(const Point (&points)[N])
 // Regular hexagon with a vertex at 30°.
 Path hexagon(Point center, double radius);
 
-} // namespace loniric::seekerd
+} // namespace org::seekerd
 
 #endif //SEEKERD_PATH_HPP

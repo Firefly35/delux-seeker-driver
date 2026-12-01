@@ -73,7 +73,6 @@
 "subtitle.read_only" = "Not editable";
 "subtitle.mouse_managed" = "Handled by the mouse";
 "artwork.views" = "3/4 views from photos (v3)";
-"artwork.photo" = "Top view (v2)";
 "artwork.stylized" = "Stylized visual (v1)";
 "view.thumb" = "Thumb side";
 "view.finger" = "Finger side";

@@ -7,10 +7,10 @@ if [ "$(id -u)" != 0 ]; then
 fi
 user=$(stat -f %Su /dev/console)
 if [ -n "$user" ] && [ "$user" != root ]; then
-  launchctl bootout "gui/$(id -u "$user")/com.loic.seekerd" 2>/dev/null || true
+  launchctl bootout "gui/$(id -u "$user")/io.github.firefly35.seekerd" 2>/dev/null || true
 fi
-rm -f /Library/LaunchAgents/com.loic.seekerd.plist /usr/local/bin/seekerd
+rm -f /Library/LaunchAgents/io.github.firefly35.seekerd.plist /usr/local/bin/seekerd
 rm -rf /usr/local/share/seekerd /Applications/SeekerPanel.app
-pkgutil --forget com.loic.seekerd >/dev/null 2>&1 || true
+pkgutil --forget io.github.firefly35.seekerd >/dev/null 2>&1 || true
 echo "seekerd removed. Its entry in System Settings → Privacy & Security →"
 echo "Accessibility can be deleted there with the \"−\" button."

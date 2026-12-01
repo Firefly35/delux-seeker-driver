@@ -7,12 +7,8 @@
  *            to save. Also checks the GNOME desktop detection. (That every
  *            label key exists in the catalogs is checked by the catalogs
  *            test.)
- * \copyright (C) Copyright Loniric Studios\n
- *            This software is the confidential and proprietary
- *            information of Loniric Studios. You shall not disclose such
- *            confidential information and shall use it only in
- *            accordance with the terms of the license agreement
- *            you entered into with Loniric Studios.
+ * \copyright Copyright (c) 2026 Loïc Touraine\n
+ *            SPDX-License-Identifier: MIT
  ***************************************************************/
 
 #include <cstdio>
@@ -26,7 +22,7 @@
 
 namespace {
 
-using namespace loniric::seekerd;
+using namespace org::seekerd;
 
 int failureCount = 0;
 

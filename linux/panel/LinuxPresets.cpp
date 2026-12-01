@@ -4,19 +4,15 @@
  * \details   The GNOME shortcuts are GNOME's defaults (GNOME 40 and later):
  *            they are wrong if the user changed them. "cmd" is the Super
  *            key on Linux.
- * \copyright (C) Copyright Loniric Studios\n
- *            This software is the confidential and proprietary
- *            information of Loniric Studios. You shall not disclose such
- *            confidential information and shall use it only in
- *            accordance with the terms of the license agreement
- *            you entered into with Loniric Studios.
+ * \copyright Copyright (c) 2026 Loïc Touraine\n
+ *            SPDX-License-Identifier: MIT
  ***************************************************************/
 
 #include "LinuxPresets.hpp"
 
 #include <sstream>
 
-namespace loniric::seekerd {
+namespace org::seekerd {
 
 namespace {
 
@@ -88,4 +84,4 @@ bool isGnomeDesktop(const char * xdgCurrentDesktop)
     return false;
 }
 
-} // namespace loniric::seekerd
+} // namespace org::seekerd

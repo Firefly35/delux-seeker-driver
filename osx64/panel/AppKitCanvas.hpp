@@ -3,12 +3,8 @@
  * \brief     This file contains the definition of the AppKitCanvas class
  * \details   The AppKitCanvas class implements the ICanvas interface over
  *            the current NSGraphicsContext (a flipped view).
- * \copyright (C) Copyright Loniric Studios\n
- *            This software is the confidential and proprietary
- *            information of Loniric Studios. You shall not disclose such
- *            confidential information and shall use it only in
- *            accordance with the terms of the license agreement
- *            you entered into with Loniric Studios.
+ * \copyright Copyright (c) 2026 Loïc Touraine\n
+ *            SPDX-License-Identifier: MIT
  ***************************************************************/
 
 #ifndef SEEKERPANEL_APPKITCANVAS_HPP
@@ -16,7 +12,7 @@
 
 #include "ICanvas.h"
 
-namespace loniric::seekerd {
+namespace org::seekerd {
 
 /**
  \class AppKitCanvas
@@ -42,6 +38,6 @@ class AppKitCanvas : public ICanvas
                                 Point relativeCenter) override;
 };
 
-} // namespace loniric::seekerd
+} // namespace org::seekerd
 
 #endif //SEEKERPANEL_APPKITCANVAS_HPP

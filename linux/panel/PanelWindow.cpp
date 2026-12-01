@@ -5,12 +5,8 @@
  *            edited through ConfigStore (re-read, validated with seekerd's
  *            parser, written atomically); seekerd reloads it by itself
  *            (inotify), so the panel notifies nothing.
- * \copyright (C) Copyright Loniric Studios\n
- *            This software is the confidential and proprietary
- *            information of Loniric Studios. You shall not disclose such
- *            confidential information and shall use it only in
- *            accordance with the terms of the license agreement
- *            you entered into with Loniric Studios.
+ * \copyright Copyright (c) 2026 Loïc Touraine\n
+ *            SPDX-License-Identifier: MIT
  ***************************************************************/
 
 #include "PanelWindow.hpp"
@@ -39,7 +35,7 @@
 #include "keymap_linux.hpp"
 #include "localized.hpp"
 
-namespace loniric::seekerd {
+namespace org::seekerd {
 
 namespace {
 
@@ -413,4 +409,4 @@ void PanelWindow::useSide(MouseSide side)
     }
 }
 
-} // namespace loniric::seekerd
+} // namespace org::seekerd

@@ -4,12 +4,8 @@
  * \details   AppKit semantics rebuilt over QPainter: linear gradients laid
  *            along an angle across the path's bounds, radial gradients
  *            around a relative center, blurred shadows in device pixels.
- * \copyright (C) Copyright Loniric Studios\n
- *            This software is the confidential and proprietary
- *            information of Loniric Studios. You shall not disclose such
- *            confidential information and shall use it only in
- *            accordance with the terms of the license agreement
- *            you entered into with Loniric Studios.
+ * \copyright Copyright (c) 2026 Loïc Touraine\n
+ *            SPDX-License-Identifier: MIT
  ***************************************************************/
 
 #include "QtCanvas.hpp"
@@ -25,7 +21,7 @@
 #include <numbers>
 #include <vector>
 
-namespace loniric::seekerd {
+namespace org::seekerd {
 
 namespace {
 
@@ -246,4 +242,4 @@ void QtCanvas::fillRadialGradient(const Path & path, const Gradient & gradient,
     m_painter.fillPath(toPainterPath(path), radial);
 }
 
-} // namespace loniric::seekerd
+} // namespace org::seekerd

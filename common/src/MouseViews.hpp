@@ -4,12 +4,8 @@
  * \details   Three-quarter views redrawn from Loïc's photos, drawn through
  *            ICanvas on an 800×600 canvas (y pointing down), with the
  *            callout of each control. Used by the macOS and Linux panels.
- * \copyright (C) Copyright Loniric Studios\n
- *            This software is the confidential and proprietary
- *            information of Loniric Studios. You shall not disclose such
- *            confidential information and shall use it only in
- *            accordance with the terms of the license agreement
- *            you entered into with Loniric Studios.
+ * \copyright Copyright (c) 2026 Loïc Touraine\n
+ *            SPDX-License-Identifier: MIT
  ***************************************************************/
 
 #ifndef SEEKERD_MOUSEVIEWS_HPP
@@ -20,7 +16,7 @@
 #include "CanvasTypes.hpp"
 #include "ICanvas.h"
 
-namespace loniric::seekerd {
+namespace org::seekerd {
 
 constexpr double CANVAS_WIDTH = 800;
 constexpr double CANVAS_HEIGHT = 600;
@@ -44,6 +40,6 @@ void drawMouseSide(ICanvas & canvas, MouseSide side);
 
 std::vector<CalloutData> getCallouts(MouseSide side);
 
-} // namespace loniric::seekerd
+} // namespace org::seekerd
 
 #endif //SEEKERD_MOUSEVIEWS_HPP

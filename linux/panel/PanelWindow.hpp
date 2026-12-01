@@ -5,12 +5,8 @@
  *            of the selected control on the right, seekerd's status at
  *            the bottom. Changes are written to the config file, which
  *            seekerd watches and reloads.
- * \copyright (C) Copyright Loniric Studios\n
- *            This software is the confidential and proprietary
- *            information of Loniric Studios. You shall not disclose such
- *            confidential information and shall use it only in
- *            accordance with the terms of the license agreement
- *            you entered into with Loniric Studios.
+ * \copyright Copyright (c) 2026 Loïc Touraine\n
+ *            SPDX-License-Identifier: MIT
  ***************************************************************/
 
 #ifndef SEEKERPANEL_PANELWINDOW_HPP
@@ -33,7 +29,7 @@ class QLineEdit;
 class QRadioButton;
 class QTimer;
 
-namespace loniric::seekerd {
+namespace org::seekerd {
 
 class MouseWidget;
 
@@ -84,6 +80,6 @@ class PanelWindow : public QWidget
         QTimer * m_statusTimer = nullptr;
 };
 
-} // namespace loniric::seekerd
+} // namespace org::seekerd
 
 #endif //SEEKERPANEL_PANELWINDOW_HPP

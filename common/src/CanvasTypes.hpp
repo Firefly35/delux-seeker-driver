@@ -4,12 +4,8 @@
  * \details   Points, rectangles, colors, gradients and shadows used by
  *            ICanvas and the shared mouse drawing. Coordinates are in
  *            canvas units, y pointing down.
- * \copyright (C) Copyright Loniric Studios\n
- *            This software is the confidential and proprietary
- *            information of Loniric Studios. You shall not disclose such
- *            confidential information and shall use it only in
- *            accordance with the terms of the license agreement
- *            you entered into with Loniric Studios.
+ * \copyright Copyright (c) 2026 Loïc Touraine\n
+ *            SPDX-License-Identifier: MIT
  ***************************************************************/
 
 #ifndef SEEKERD_CANVASTYPES_HPP
@@ -17,7 +13,7 @@
 
 #include <vector>
 
-namespace loniric::seekerd {
+namespace org::seekerd {
 
 struct Point
 {
@@ -85,6 +81,6 @@ inline Rect insetRect(const Rect & rect, double dx, double dy)
 // Colors spread evenly from 0 to 1.
 Gradient evenGradient(const std::vector<Color> & colors);
 
-} // namespace loniric::seekerd
+} // namespace org::seekerd
 
 #endif //SEEKERD_CANVASTYPES_HPP

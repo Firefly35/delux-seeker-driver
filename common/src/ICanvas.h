@@ -5,12 +5,8 @@
  *            implemented over AppKit on macOS and over QPainter on Linux.
  *            The operations follow AppKit's semantics, the reference
  *            platform the visuals were tuned on.
- * \copyright (C) Copyright Loniric Studios\n
- *            This software is the confidential and proprietary
- *            information of Loniric Studios. You shall not disclose such
- *            confidential information and shall use it only in
- *            accordance with the terms of the license agreement
- *            you entered into with Loniric Studios.
+ * \copyright Copyright (c) 2026 Loïc Touraine\n
+ *            SPDX-License-Identifier: MIT
  ***************************************************************/
 
 #ifndef SEEKERD_ICANVAS_H
@@ -19,7 +15,7 @@
 #include "CanvasTypes.hpp"
 #include "Path.hpp"
 
-namespace loniric::seekerd {
+namespace org::seekerd {
 
 /**
  \class ICanvas
@@ -61,6 +57,6 @@ class ICanvas
                                         Point relativeCenter) = 0;
 };
 
-} // namespace loniric::seekerd
+} // namespace org::seekerd
 
 #endif //SEEKERD_ICANVAS_H

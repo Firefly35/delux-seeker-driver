@@ -3,12 +3,8 @@
  * \brief     Actions offered by the Linux panel
  * \details   Linux shortcuts (ctrl+c, alt+left…), media keys, and the
  *            default GNOME shortcuts when the desktop is GNOME.
- * \copyright (C) Copyright Loniric Studios\n
- *            This software is the confidential and proprietary
- *            information of Loniric Studios. You shall not disclose such
- *            confidential information and shall use it only in
- *            accordance with the terms of the license agreement
- *            you entered into with Loniric Studios.
+ * \copyright Copyright (c) 2026 Loïc Touraine\n
+ *            SPDX-License-Identifier: MIT
  ***************************************************************/
 
 #ifndef SEEKERPANEL_LINUXPRESETS_HPP
@@ -17,7 +13,7 @@
 #include <string>
 #include <vector>
 
-namespace loniric::seekerd {
+namespace org::seekerd {
 
 // An action as config text. Group and label are catalog keys.
 struct Preset
@@ -37,6 +33,6 @@ const Preset * findPreset(const std::vector<Preset> & presets, const std::string
 // names GNOME. `xdgCurrentDesktop` may be null.
 bool isGnomeDesktop(const char * xdgCurrentDesktop);
 
-} // namespace loniric::seekerd
+} // namespace org::seekerd
 
 #endif //SEEKERPANEL_LINUXPRESETS_HPP

@@ -34,7 +34,6 @@ constexpr CGFloat kCanvasHeight = 600;
 
 const Artwork& views_thumb_artwork();   // v3: thumb side, from a photo
 const Artwork& views_finger_artwork();  // v3: finger side, from a photo
-const Artwork& photo_artwork();         // v2: top view, 3D model
 const Artwork& stylized_artwork();      // v1: freehand drawing
 
 // All visuals, in menu order; the first one is the default.

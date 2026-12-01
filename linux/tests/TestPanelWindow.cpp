@@ -7,12 +7,8 @@
  *            field write the config file, and an action seekerd would
  *            reject is refused without touching the file. Snapshots cannot
  *            show any of this.
- * \copyright (C) Copyright Loniric Studios\n
- *            This software is the confidential and proprietary
- *            information of Loniric Studios. You shall not disclose such
- *            confidential information and shall use it only in
- *            accordance with the terms of the license agreement
- *            you entered into with Loniric Studios.
+ * \copyright Copyright (c) 2026 Loïc Touraine\n
+ *            SPDX-License-Identifier: MIT
  ***************************************************************/
 
 #include <QApplication>
@@ -37,7 +33,7 @@
 
 namespace {
 
-using namespace loniric::seekerd;
+using namespace org::seekerd;
 
 int failureCount = 0;
 

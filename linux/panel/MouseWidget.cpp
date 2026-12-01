@@ -4,12 +4,8 @@
  * \details   Port of the macOS panel's MouseView: studio backdrop in light
  *            mode, callout boxes, leader lines drawn over the mouse with a
  *            dark halo, Logi-style markers, hover and click.
- * \copyright (C) Copyright Loniric Studios\n
- *            This software is the confidential and proprietary
- *            information of Loniric Studios. You shall not disclose such
- *            confidential information and shall use it only in
- *            accordance with the terms of the license agreement
- *            you entered into with Loniric Studios.
+ * \copyright Copyright (c) 2026 Loïc Touraine\n
+ *            SPDX-License-Identifier: MIT
  ***************************************************************/
 
 #include "MouseWidget.hpp"
@@ -26,7 +22,7 @@
 #include "PanelText.hpp"
 #include "QtCanvas.hpp"
 
-namespace loniric::seekerd {
+namespace org::seekerd {
 
 namespace {
 
@@ -325,4 +321,4 @@ void MouseWidget::mousePressEvent(QMouseEvent * event)
     }
 }
 
-} // namespace loniric::seekerd
+} // namespace org::seekerd

@@ -3,12 +3,8 @@
  * \brief     This file contains the definition of the QtCanvas class
  * \details   The QtCanvas class implements the ICanvas interface over a
  *            QPainter, reproducing AppKit's gradient and shadow semantics.
- * \copyright (C) Copyright Loniric Studios\n
- *            This software is the confidential and proprietary
- *            information of Loniric Studios. You shall not disclose such
- *            confidential information and shall use it only in
- *            accordance with the terms of the license agreement
- *            you entered into with Loniric Studios.
+ * \copyright Copyright (c) 2026 Loïc Touraine\n
+ *            SPDX-License-Identifier: MIT
  ***************************************************************/
 
 #ifndef SEEKERPANEL_QTCANVAS_HPP
@@ -19,7 +15,7 @@
 
 #include "ICanvas.h"
 
-namespace loniric::seekerd {
+namespace org::seekerd {
 
 /**
  \class QtCanvas
@@ -53,6 +49,6 @@ class QtCanvas : public ICanvas
 QPainterPath toPainterPath(const Path & path);
 QColor toQColor(const Color & color);
 
-} // namespace loniric::seekerd
+} // namespace org::seekerd
 
 #endif //SEEKERPANEL_QTCANVAS_HPP

@@ -2,6 +2,6 @@
 # Stops a running seekerd before its binary is replaced.
 user=$(stat -f %Su /dev/console)
 if [ -n "$user" ] && [ "$user" != root ]; then
-  launchctl bootout "gui/$(id -u "$user")/com.loic.seekerd" 2>/dev/null || true
+  launchctl bootout "gui/$(id -u "$user")/io.github.firefly35.seekerd" 2>/dev/null || true
 fi
 exit 0

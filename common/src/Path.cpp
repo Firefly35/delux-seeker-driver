@@ -3,12 +3,8 @@
  * \brief     This file contains the implementation of the Path class
  * \details   Path recording, transformation and tight bounds, plus the
  *            spline and hexagon builders of the shared mouse drawing.
- * \copyright (C) Copyright Loniric Studios\n
- *            This software is the confidential and proprietary
- *            information of Loniric Studios. You shall not disclose such
- *            confidential information and shall use it only in
- *            accordance with the terms of the license agreement
- *            you entered into with Loniric Studios.
+ * \copyright Copyright (c) 2026 Loïc Touraine\n
+ *            SPDX-License-Identifier: MIT
  ***************************************************************/
 
 #include "Path.hpp"
@@ -17,7 +13,7 @@
 #include <cmath>
 #include <numbers>
 
-namespace loniric::seekerd {
+namespace org::seekerd {
 
 namespace {
 
@@ -258,4 +254,4 @@ Path hexagon(Point center, double radius)
     return path;
 }
 
-} // namespace loniric::seekerd
+} // namespace org::seekerd

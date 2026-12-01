@@ -6,12 +6,8 @@
  *            automatically (threshold, hole filling, boundary tracing);
  *            joins and details traced by hand on a grid. Drawn by
  *            MouseViews.cpp.
- * \copyright (C) Copyright Loniric Studios\n
- *            This software is the confidential and proprietary
- *            information of Loniric Studios. You shall not disclose such
- *            confidential information and shall use it only in
- *            accordance with the terms of the license agreement
- *            you entered into with Loniric Studios.
+ * \copyright Copyright (c) 2026 Loïc Touraine\n
+ *            SPDX-License-Identifier: MIT
  ***************************************************************/
 
 #ifndef SEEKERD_MOUSEVIEWSDATA_HPP
@@ -19,7 +15,7 @@
 
 #include "CanvasTypes.hpp"
 
-namespace loniric::seekerd::mousedata {
+namespace org::seekerd::mousedata {
 
 const Point THUMB_OUTLINE[] = {
     {838, 238}, {860, 240}, {883, 245}, {906, 245}, {929, 249}, {950, 257},
@@ -218,6 +214,6 @@ const Point FINGER_RIM[] = {
     {1790, 1060}, {1804, 1000},
 };
 
-} // namespace loniric::seekerd::mousedata
+} // namespace org::seekerd::mousedata
 
 #endif //SEEKERD_MOUSEVIEWSDATA_HPP

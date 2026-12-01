@@ -8,12 +8,8 @@
  *            thumb wheel, rectangular buttons = front (forward) and rear
  *            (back). The strip along the top, on the finger side, is the
  *            plastic frame around the buttons, not a key.
- * \copyright (C) Copyright Loniric Studios\n
- *            This software is the confidential and proprietary
- *            information of Loniric Studios. You shall not disclose such
- *            confidential information and shall use it only in
- *            accordance with the terms of the license agreement
- *            you entered into with Loniric Studios.
+ * \copyright Copyright (c) 2026 Loïc Touraine\n
+ *            SPDX-License-Identifier: MIT
  ***************************************************************/
 
 #include "MouseViews.hpp"
@@ -26,7 +22,7 @@
 #include "MouseViewsData.hpp"
 #include "Path.hpp"
 
-namespace loniric::seekerd {
+namespace org::seekerd {
 
 namespace {
 
@@ -380,4 +376,4 @@ std::vector<CalloutData> getCallouts(MouseSide side)
     return found->second.callouts();
 }
 
-} // namespace loniric::seekerd
+} // namespace org::seekerd

@@ -8,9 +8,9 @@
 
 namespace {
 
-using loniric::seekerd::AppKitCanvas;
-using loniric::seekerd::CalloutData;
-using loniric::seekerd::MouseSide;
+using org::seekerd::AppKitCanvas;
+using org::seekerd::CalloutData;
+using org::seekerd::MouseSide;
 
 NSString* ns_or_nil(const char* text) {
   return text ? [NSString stringWithUTF8String:text] : nil;
@@ -18,7 +18,7 @@ NSString* ns_or_nil(const char* text) {
 
 std::vector<Callout> callouts_of(MouseSide side) {
   std::vector<Callout> callouts;
-  for (const CalloutData& data : loniric::seekerd::getCallouts(side)) {
+  for (const CalloutData& data : org::seekerd::getCallouts(side)) {
     callouts.push_back({ns_or_nil(data.key), ns_or_nil(data.titleKey),
                         NSMakePoint(data.anchor.x, data.anchor.y),
                         NSMakeRect(data.part.x, data.part.y, data.part.width,
@@ -33,12 +33,12 @@ std::vector<Callout> callouts_of(MouseSide side) {
 
 void draw_thumb_side() {
   AppKitCanvas canvas;
-  loniric::seekerd::drawMouseSide(canvas, MouseSide::Thumb);
+  org::seekerd::drawMouseSide(canvas, MouseSide::Thumb);
 }
 
 void draw_finger_side() {
   AppKitCanvas canvas;
-  loniric::seekerd::drawMouseSide(canvas, MouseSide::Finger);
+  org::seekerd::drawMouseSide(canvas, MouseSide::Finger);
 }
 
 }  // namespace

@@ -17,8 +17,9 @@ mouse in the panels (thumb-side and finger-side views, drawn through the
 `ICanvas` interface, implemented over AppKit and over Qt). Each platform
 supplies its own key codes, catalogs and canvas on top.
 
-`assets/` holds the photos and the 3D model of the mouse that the macOS
-panel's visuals were drawn from.
+The mouse drawings are vector data traced from the author's own photos
+(`common/src/MouseViewsData.hpp`); the photos are not part of the
+repository.
 
 ## Build
 
@@ -32,3 +33,18 @@ cmake --build osx64/build --target pkg   # macOS installer
 Continuous integration (`.github/workflows/`) builds and tests each platform
 when its directory or `common/` changes; the macOS job also publishes the
 `.pkg` as a build artifact.
+
+## License
+
+MIT, see [`LICENSE`](LICENSE).
+
+The Linux panel uses Qt 6, under the LGPLv3, linked dynamically: see
+[`linux/README.md`](linux/README.md). The macOS build uses only Apple's
+system frameworks.
+
+## Disclaimer
+
+This is an independent project. It is not affiliated with, endorsed by or
+supported by Delux, Logitech or Apple; their names are used only to
+describe the hardware this software works with and the conventions it
+follows. All trademarks belong to their owners.

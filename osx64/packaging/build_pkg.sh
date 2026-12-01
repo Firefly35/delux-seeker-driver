@@ -15,7 +15,7 @@ cmake --install "$build" --prefix "$stage/usr/local" >/dev/null
 install -m 755 "$here/uninstall.sh" "$stage/usr/local/share/seekerd/uninstall.sh"
 mkdir -p "$stage/Applications" "$stage/Library/LaunchAgents"
 cp -R "$build/SeekerPanel.app" "$stage/Applications/"
-install -m 644 "$source_dir/launchd/com.loic.seekerd.plist" \
+install -m 644 "$source_dir/launchd/io.github.firefly35.seekerd.plist" \
   "$stage/Library/LaunchAgents/"
 
 # Keep the app where it is installed: a relocatable bundle would be updated
@@ -25,7 +25,7 @@ pkgbuild --analyze --root "$stage" "$components" >/dev/null
 plutil -replace 0.BundleIsRelocatable -bool NO "$components"
 
 pkgbuild --root "$stage" --component-plist "$components" \
-  --scripts "$here/scripts" --identifier com.loic.seekerd \
+  --scripts "$here/scripts" --identifier io.github.firefly35.seekerd \
   --version "$version" --install-location / "$build/seekerd-component.pkg" \
   >/dev/null
 productbuild --package "$build/seekerd-component.pkg" \

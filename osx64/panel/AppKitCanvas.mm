@@ -3,12 +3,8 @@
  * \brief     This file contains the implementation of the AppKitCanvas class
  * \details   Conversions of the portable path, colors and gradients into
  *            their AppKit counterparts.
- * \copyright (C) Copyright Loniric Studios\n
- *            This software is the confidential and proprietary
- *            information of Loniric Studios. You shall not disclose such
- *            confidential information and shall use it only in
- *            accordance with the terms of the license agreement
- *            you entered into with Loniric Studios.
+ * \copyright Copyright (c) 2026 Loïc Touraine\n
+ *            SPDX-License-Identifier: MIT
  ***************************************************************/
 
 #import "AppKitCanvas.hpp"
@@ -24,7 +20,7 @@
 #include <cmath>
 #include <cstddef>
 
-namespace loniric::seekerd {
+namespace org::seekerd {
 
 namespace {
 
@@ -188,4 +184,4 @@ void AppKitCanvas::fillRadialGradient(const Path & path, const Gradient & gradie
                       relativeCenterPosition:toNSPoint(relativeCenter)];
 }
 
-} // namespace loniric::seekerd
+} // namespace org::seekerd

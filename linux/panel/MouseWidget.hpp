@@ -5,12 +5,8 @@
  *            linked to a circular marker on the mouse, like Logi Options:
  *            the marker fills with the accent color when its control is
  *            hovered or selected.
- * \copyright (C) Copyright Loniric Studios\n
- *            This software is the confidential and proprietary
- *            information of Loniric Studios. You shall not disclose such
- *            confidential information and shall use it only in
- *            accordance with the terms of the license agreement
- *            you entered into with Loniric Studios.
+ * \copyright Copyright (c) 2026 Loïc Touraine\n
+ *            SPDX-License-Identifier: MIT
  ***************************************************************/
 
 #ifndef SEEKERPANEL_MOUSEWIDGET_HPP
@@ -27,7 +23,7 @@
 
 #include "MouseViews.hpp"
 
-namespace loniric::seekerd {
+namespace org::seekerd {
 
 /**
  \class MouseWidget
@@ -80,6 +76,6 @@ class MouseWidget : public QWidget
         std::function<void(const std::string &)> m_onControlClicked;
 };
 
-} // namespace loniric::seekerd
+} // namespace org::seekerd
 
 #endif //SEEKERPANEL_MOUSEWIDGET_HPP

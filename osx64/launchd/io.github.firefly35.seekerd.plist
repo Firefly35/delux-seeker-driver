@@ -4,7 +4,7 @@
 <plist version="1.0">
 <dict>
   <key>Label</key>
-  <string>com.loic.seekerd</string>
+  <string>io.github.firefly35.seekerd</string>
   <key>ProgramArguments</key>
   <array>
     <!-- Adjust the path after `cmake --install`, or point to build/ -->

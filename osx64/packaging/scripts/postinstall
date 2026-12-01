@@ -1,7 +1,7 @@
 #!/bin/sh
 # Starts seekerd for the logged-in user right away; other users get it at
 # their next login through /Library/LaunchAgents.
-plist=/Library/LaunchAgents/com.loic.seekerd.plist
+plist=/Library/LaunchAgents/io.github.firefly35.seekerd.plist
 chown root:wheel "$plist"
 chmod 644 "$plist"
 user=$(stat -f %Su /dev/console)

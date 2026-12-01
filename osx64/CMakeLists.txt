@@ -56,7 +56,7 @@ install(DIRECTORY ${SEEKERD_COMMON_DIR}/resources/ resources/
 # Settings panel (AppKit app): writes the config, notifies seekerd.
 add_executable(seeker_panel MACOSX_BUNDLE panel/main.mm panel/MouseView.mm
                panel/PanelController.mm panel/Artwork.mm
-               panel/ArtworkStylized.mm panel/ArtworkPhoto.mm
+               panel/ArtworkStylized.mm
                panel/ArtworkViews.mm panel/AppKitCanvas.mm ${LOCALE_FILES})
 set_source_files_properties(panel/AppKitCanvas.mm PROPERTIES
   COMPILE_OPTIONS "${SEEKERD_STRICT_WARNINGS}")
@@ -69,7 +69,7 @@ endforeach()
 set_target_properties(seeker_panel PROPERTIES
   OUTPUT_NAME "SeekerPanel"
   MACOSX_BUNDLE_BUNDLE_NAME "Seeker Panel"
-  MACOSX_BUNDLE_GUI_IDENTIFIER "com.loic.seekerpanel"
+  MACOSX_BUNDLE_GUI_IDENTIFIER "io.github.firefly35.seekerpanel"
   MACOSX_BUNDLE_SHORT_VERSION_STRING "${PROJECT_VERSION}")
 target_compile_options(seeker_panel PRIVATE -fobjc-arc)
 target_link_libraries(seeker_panel PRIVATE seekerd_core seekerd_i18n seekerd_artwork

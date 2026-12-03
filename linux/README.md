@@ -106,6 +106,36 @@ rule in `/etc/udev/rules.d/70-seekerd.rules` (access to the mouse and to
 
 `seekerd --list-devices` lists the mice with their VID/PID and node.
 
+## Uninstall
+
+There is no uninstall target: from `linux/`, undo what `cmake --install`
+put in place.
+
+```
+systemctl --user disable --now seekerd
+xargs -d '\n' sudo rm -f < build/install_manifest.txt
+sudo rm -rf /usr/local/share/seekerd
+systemctl --user daemon-reload
+sudo udevadm control --reload && sudo udevadm trigger
+```
+
+`build/install_manifest.txt` is written by `cmake --install`; if that build
+directory is gone, remove the files by name (default prefix `/usr/local`):
+
+```
+sudo rm -f /usr/local/bin/seekerd /usr/local/bin/seeker-panel \
+  /usr/local/share/applications/seeker-panel.desktop \
+  /usr/local/lib/systemd/user/seekerd.service \
+  /usr/local/lib/modules-load.d/uinput.conf \
+  /etc/udev/rules.d/70-seekerd.rules
+```
+
+The user settings stay in place: `~/.config/seekerd.conf` (button
+mapping) and `~/.config/seekerd/panel.conf` (panel view); remove them by
+hand if wanted. `uinput` stays loaded until the next reboot and is no
+longer loaded at boot; do not unload it with `modprobe -r`, other software
+(Steam, gamepad tools) may use it.
+
 ## Status
 
 Built and tested on Linux (Ubuntu 24.04 aarch64, GCC 13, Qt 6.4, in a

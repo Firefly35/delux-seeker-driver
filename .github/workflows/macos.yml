@@ -11,7 +11,7 @@ jobs:
   build:
     runs-on: macos-15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Configure
         run: cmake -S osx64 -B osx64/build -DCMAKE_BUILD_TYPE=Release
@@ -25,7 +25,7 @@ jobs:
       - name: Package
         run: cmake --build osx64/build --target pkg
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: SeekerDriver-pkg
           path: osx64/build/SeekerDriver-*.pkg

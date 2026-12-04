@@ -79,6 +79,9 @@ void test_language_matching() {
   CHECK_TEXT(i18n::match_language({"pt_BR"}, available), "pt-BR");
   CHECK_TEXT(i18n::match_language({"de", "it"}, available), "");
 
+  // Start from a clean slate: an inherited LC_ALL or LC_MESSAGES (the GitHub
+  // macOS runner sets one) would take precedence over LANG.
+  for (const char* name : {"LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG"}) unsetenv(name);
   setenv("LANGUAGE", "fr:en", 1);
   setenv("LANG", "de_DE.UTF-8", 1);
   CHECK(i18n::posix_languages() == (std::vector<std::string>{"fr", "en", "de_DE"}));

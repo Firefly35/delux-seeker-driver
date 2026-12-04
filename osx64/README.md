@@ -151,9 +151,13 @@ to `/tmp/seekerd.log`.
 To uninstall: `sudo /usr/local/share/seekerd/uninstall.sh` (each user's
 `~/.config/seekerd.conf` is kept).
 
-The package and its binaries are not signed with a Developer ID, so:
-- Gatekeeper warns about an unidentified developer when opening it: open it
-  anyway from System Settings → Privacy & Security, or right-click → Open;
+Each GitHub release carries this package, built by the CI
+(`SeekerDriver-<version>.pkg`). It is neither signed with a Developer ID nor
+notarized, so:
+- macOS refuses to open it the first time, since Apple cannot check it:
+  after that refusal, go to System Settings → Privacy & Security and click
+  "Open Anyway" next to the message about the package, then confirm. Since
+  macOS 15, right-click → Open no longer bypasses this check;
 - the Accessibility permission is tied to the exact binary (ad hoc
   signature): after an upgrade, remove the old entry ("−") and grant it
   again. A Developer ID signature (paid Apple developer account) would

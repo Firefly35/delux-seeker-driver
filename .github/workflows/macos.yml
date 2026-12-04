@@ -1,11 +1,15 @@
 name: macOS
 
+# Tags are left to release.yml, which calls this workflow (workflow_call):
+# a push filtered on paths alone would also run here on every tag.
 on:
   push:
+    branches: ["**"]
     paths: ["osx64/**", "common/**", ".github/workflows/macos.yml"]
   pull_request:
     paths: ["osx64/**", "common/**", ".github/workflows/macos.yml"]
   workflow_dispatch:
+  workflow_call:
 
 jobs:
   build:

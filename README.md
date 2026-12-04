@@ -8,7 +8,7 @@ macOS.
 | Platform | Directory | Status |
 |----------|-----------|--------|
 | macOS    | [`osx64/`](osx64/README.md) | daemon `seekerd`, Seeker Panel app, `.pkg` installer |
-| Linux    | [`linux/`](linux/README.md) | daemon `seekerd` (tested end to end on fake mice), Seeker Panel (Qt 6); not yet run with the real mouse |
+| Linux    | [`linux/`](linux/README.md) | daemon `seekerd`, Seeker Panel (Qt 6), `.tar.gz` archive for Ubuntu 24.04 |
 
 `common/` holds the portable core both platforms build: the config format
 (parsing and line-preserving editing), structured messages and their
@@ -31,8 +31,12 @@ cmake --build osx64/build --target pkg   # macOS installer
 ```
 
 Continuous integration (`.github/workflows/`) builds and tests each platform
-when its directory or `common/` changes; the macOS job also publishes the
-`.pkg` as a build artifact.
+when its directory or `common/` changes, and keeps the macOS `.pkg` and the
+Linux archive as build artifacts. Pushing a version tag (`v1.2.3`, equal to
+the `project()` version of both platforms) builds both and attaches the
+package and the archive to the tag's GitHub release, created if missing.
+Ready-made packages are on the
+[releases page](https://github.com/Firefly35/delux-seeker-driver/releases).
 
 ## License
 

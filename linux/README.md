@@ -1,4 +1,4 @@
-# seekerd for Linux — first version, not yet run with the real mouse
+# seekerd for Linux
 
 Two programs: the daemon `seekerd`, which remaps the buttons, and
 `seeker-panel`, its settings panel (Qt 6).
@@ -89,6 +89,31 @@ the home directory (the only folder shared with the VM).
 
 ## Install
 
+### From a release
+
+Each GitHub release carries `seekerd-<version>-linux-x86_64.tar.gz`, built
+on Ubuntu 24.04: it needs a glibc and a Qt 6 at least as recent as that
+release's (Qt 6.4). It holds the same files as an install from source, under
+`/usr/local` and `/etc/udev`. On another distribution or architecture, build
+from source.
+
+```
+sudo apt install libqt6widgets6t64       # Qt 6 runtime (Ubuntu 24.04 name)
+sudo apt install qt6-wayland             # optional: native Wayland window
+sudo tar -xzf seekerd-<version>-linux-x86_64.tar.gz -C /
+sudo udevadm control --reload && sudo udevadm trigger
+sudo modprobe uinput
+systemctl --user daemon-reload
+systemctl --user enable --now seekerd
+```
+
+Qt is not shipped in the archive: it comes from the distribution, linked
+dynamically (LGPLv3).
+
+### From source
+
+After the build above, from `linux/`:
+
 ```
 sudo cmake --install build
 sudo udevadm control --reload && sudo udevadm trigger
@@ -108,19 +133,22 @@ rule in `/etc/udev/rules.d/70-seekerd.rules` (access to the mouse and to
 
 ## Uninstall
 
-There is no uninstall target: from `linux/`, undo what `cmake --install`
-put in place.
+There is no uninstall target: undo what the install put in place. The
+files to remove are listed by the release archive, or, for an install from
+source, by the manifest `cmake --install` writes in `linux/build/`: use the
+line that matches.
 
 ```
 systemctl --user disable --now seekerd
-xargs -d '\n' sudo rm -f < build/install_manifest.txt
+tar -tzf seekerd-<version>-linux-x86_64.tar.gz | sed 's|^\.||' | xargs -d '\n' sudo rm -f
+xargs -d '\n' sudo rm -f < build/install_manifest.txt    # from source, in linux/
 sudo rm -rf /usr/local/share/seekerd
 systemctl --user daemon-reload
 sudo udevadm control --reload && sudo udevadm trigger
 ```
 
-`build/install_manifest.txt` is written by `cmake --install`; if that build
-directory is gone, remove the files by name (default prefix `/usr/local`):
+Without the archive or the build directory, remove the files by name
+(default prefix `/usr/local`):
 
 ```
 sudo rm -f /usr/local/bin/seekerd /usr/local/bin/seeker-panel \
@@ -138,15 +166,15 @@ longer loaded at boot; do not unload it with `modprobe -r`, other software
 
 ## Status
 
-Built and tested on Linux (Ubuntu 24.04 aarch64, GCC 13, Qt 6.4, in a
+Run by the author on a real machine with the Delux Seeker M618XSU.
+
+Automated tests, run on Linux (Ubuntu 24.04 aarch64, GCC 13, Qt 6.4, in a
 Colima VM): unit tests, the hard-coded event codes checked against the
 kernel headers (`src/codes.hpp`), the end-to-end test above on fake mice,
-and the panel window test. The panel has only been seen as offscreen
-snapshots, not on a desktop (hover, cursor, real theme, HiDPI scaling).
-Not covered by any test: the thumb wheel through the daemon (only the
-remapper's unit tests), a config saved in place (`IN_CLOSE_WRITE`), the
-udev rule and the systemd unit (the test runs as root), a desktop session
-(X11/Wayland seeing the virtual devices), and the real Delux. To check on a
-real machine: the buttons and the thumb wheel direction (`wheel_left` /
-`wheel_right`, REL_HWHEEL > 0 assumed to be "right"), scrolling unchanged,
-seekerd started as a user by systemd without root.
+and the panel window test; the release archive is checked by hand
+(extracted in a bare Ubuntu 24.04 with only the Qt runtime: libraries
+resolved, catalogs found, panel rendered offscreen). Not covered by any
+automated test: the thumb wheel through the daemon (only the remapper's unit
+tests), a config saved in place (`IN_CLOSE_WRITE`), the udev rule and the
+systemd unit (the test runs as root), a desktop session (X11/Wayland seeing
+the virtual devices), and the real mouse.

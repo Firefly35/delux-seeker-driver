@@ -1,11 +1,15 @@
 name: Linux
 
+# Tags are left to release.yml, which calls this workflow (workflow_call):
+# a push filtered on paths alone would also run here on every tag.
 on:
   push:
+    branches: ["**"]
     paths: ["linux/**", "common/**", ".github/workflows/linux.yml"]
   pull_request:
     paths: ["linux/**", "common/**", ".github/workflows/linux.yml"]
   workflow_dispatch:
+  workflow_call:
 
 jobs:
   build:
@@ -29,3 +33,12 @@ jobs:
 
       - name: Install (staged)
         run: DESTDIR=$PWD/stage cmake --install linux/build && find stage -type f
+
+      - name: Package
+        run: linux/packaging/make_archive.sh stage linux/build/dist
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: seekerd-linux-archive
+          path: linux/build/dist/seekerd-*.tar.gz
+          if-no-files-found: error

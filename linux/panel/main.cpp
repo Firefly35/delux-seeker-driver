@@ -71,6 +71,9 @@ int main(int argc, char ** argv)
     QApplication application(argc, argv);
     QCoreApplication::setOrganizationName(QStringLiteral("seekerd"));
     QCoreApplication::setApplicationName(QStringLiteral("panel"));
+    // Ties the window to seeker-panel.desktop (Wayland app id): the desktop
+    // shows that entry's icon for it.
+    QGuiApplication::setDesktopFileName(QStringLiteral("seeker-panel"));
     init_i18n_linux();
 
     const QStringList arguments = QCoreApplication::arguments();

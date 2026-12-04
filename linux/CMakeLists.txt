@@ -79,6 +79,15 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
     install(TARGETS seeker-panel DESTINATION ${CMAKE_INSTALL_BINDIR})
     install(FILES packaging/seeker-panel.desktop
             DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+    # Icon of the desktop entry: the silhouette in the fixed sizes up to
+    # 32 px (menus, panels), the detailed icon for every other size.
+    install(FILES ${SEEKERD_COMMON_DIR}/icon/seeker-panel.svg
+            DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
+    foreach(size 16x16 22x22 24x24 32x32)
+      install(FILES ${SEEKERD_COMMON_DIR}/icon/seeker-panel-small.svg
+              DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/${size}/apps
+              RENAME seeker-panel.svg)
+    endforeach()
 
     # The window driven without a screen: clicks write the config.
     find_package(Qt6 COMPONENTS Test)

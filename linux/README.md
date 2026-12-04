@@ -124,7 +124,8 @@ journalctl --user -u seekerd -f      # log
 ```
 
 This installs `seekerd` and `seeker-panel` (with its desktop entry, under
-`share/applications`) in `/usr/local/bin` with their catalogs, the udev
+`share/applications`, and its icon, under `share/icons/hicolor`) in
+`/usr/local/bin` with their catalogs, the udev
 rule in `/etc/udev/rules.d/70-seekerd.rules` (access to the mouse and to
 `/dev/uinput` for the user at the seat, no root needed), `uinput` in
 `/usr/local/lib/modules-load.d` (loaded at boot), and the systemd user unit.
@@ -153,6 +154,7 @@ Without the archive or the build directory, remove the files by name
 ```
 sudo rm -f /usr/local/bin/seekerd /usr/local/bin/seeker-panel \
   /usr/local/share/applications/seeker-panel.desktop \
+  /usr/local/share/icons/hicolor/*/apps/seeker-panel.svg \
   /usr/local/lib/systemd/user/seekerd.service \
   /usr/local/lib/modules-load.d/uinput.conf \
   /etc/udev/rules.d/70-seekerd.rules

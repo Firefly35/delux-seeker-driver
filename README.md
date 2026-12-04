@@ -14,12 +14,16 @@ macOS.
 (parsing and line-preserving editing), structured messages and their
 localization (shared catalogs in `common/resources`), and the drawing of the
 mouse in the panels (thumb-side and finger-side views, drawn through the
-`ICanvas` interface, implemented over AppKit and over Qt). Each platform
-supplies its own key codes, catalogs and canvas on top.
+`ICanvas` interface, implemented over AppKit and over Qt), and the panel's
+icon (`common/icon`). Each platform supplies its own key codes, catalogs and
+canvas on top.
 
 The mouse drawings are vector data traced from the author's own photos
 (`common/src/MouseViewsData.hpp`); the photos are not part of the
-repository.
+repository. The icon is generated from the same data by
+`common/icon/make_icon.py`: run it after changing them, with `--icns
+osx64/panel/SeekerPanel.icns` on a Mac to rebuild the macOS icon. The
+generated files are committed, so the build does not need Python.
 
 ## Build
 

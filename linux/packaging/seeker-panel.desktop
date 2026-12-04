@@ -4,5 +4,5 @@ Name=Seeker Panel
 Comment=Button settings of the Delux Seeker mouse
 Comment[fr]=Réglage des boutons de la souris Delux Seeker
 Exec=seeker-panel
-Icon=input-mouse
+Icon=seeker-panel
 Categories=Settings;HardwareSettings;
